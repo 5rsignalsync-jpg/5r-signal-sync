@@ -121,28 +121,42 @@ const PROTOCOL_STATUS: Array<{
     apiKey: "xls_65_status",
     item: "XLS-65 SingleAssetVault",
     status: "PASSED — activates Dec 9 2026",
-    detail: "Lending collateral primitive. Validator majority reached Nov 25 2026; 14-day activation hold in progress.",
+    detail: "Lending collateral primitive. Validator majority reached Nov 25 2026; 14-day activation hold. Unlocks native collateral vaults for on-chain lending and tokenized-asset wrappers.",
   },
   {
     apiKey: "xls_66_status",
     item: "XLS-66 LendingProtocol",
     status: "PASSED — activates Dec 11 2026",
-    detail: "Native XRPL lending (29/35 validator votes). Majority reached Nov 27 2026; 14-day activation hold in progress.",
+    detail: "Native XRPL lending. Majority Nov 27 2026; 14-day activation hold. Unlocks on-ledger loans in XRP/RLUSD/IOU tokens without wrapping to Ethereum — the first wave of XRPL credit.",
   },
   {
-    item: "XRPL V1_1 patch",
-    status: "In voting (denominator /35)",
-    detail: "Protocol patch. XRPL default UNL migrated to ~35 validators in late 2025, so vote counts now use /35, not /28.",
+    apiKey: "confidential_transfer_status",
+    item: "ConfidentialTransfer",
+    status: "In voting",
+    detail: "MPT privacy layer — balances and transfers hidden to non-authorized parties. Prerequisite for payroll, tokenized securities, regulated institutional settlement.",
+  },
+  {
+    apiKey: "dynamic_mpt_status",
+    item: "DynamicMPT",
+    status: "In voting",
+    detail: "Issuer can update token metadata + parameters post-issuance. Needed for variable-rate notes, redemption schedules, and tokenized assets whose terms evolve.",
+  },
+  {
+    apiKey: "permission_delegation_status",
+    item: "PermissionDelegation",
+    status: "In voting",
+    detail: "Account can delegate scoped permissions (send-only, trade-only) to another account. Enables institutional multi-sig, hot/cold patterns, keeper bots without exposing root keys.",
+  },
+  {
+    apiKey: "batch_status",
+    item: "Batch",
+    status: "In voting",
+    detail: "Atomic bundling of multiple transactions. One signature, all-or-nothing settlement — the building block for DEX arbitrage, multi-step DeFi, institutional payment baskets.",
   },
   {
     item: "Permissioned DEX",
     status: "Live (Q2 2026 delivered)",
-    detail: "Conversion layer for Ripple Payments.",
-  },
-  {
-    item: "Confidential Transfers (MPT)",
-    status: "Roadmap",
-    detail: "Multi-Purpose Token privacy layer.",
+    detail: "Conversion layer for Ripple Payments — issuers can gate who touches a token market, which is what institutional stablecoins require.",
   },
   {
     item: "Smart Escrows",
@@ -527,9 +541,13 @@ export default async function XrplTrackerPage() {
 
       {/* Protocol status */}
       <section className="max-w-5xl mx-auto px-6 pb-10">
-        <h2 className="text-2xl font-semibold tracking-tight mb-4">
+        <h2 className="text-2xl font-semibold tracking-tight mb-1">
           Protocol status — amendments + roadmap
         </h2>
+        <p className="text-sm text-zinc-500 mb-4">
+          Live validator vote counts from XRPScan. Each &quot;what this unlocks&quot;
+          line is plain-English on-ledger impact.
+        </p>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
           {liveProtocol.map((p) => (
             <div
@@ -542,6 +560,79 @@ export default async function XrplTrackerPage() {
                 {p.detail}
               </p>
             </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Explore on-chain */}
+      <section className="max-w-5xl mx-auto px-6 pb-10">
+        <h2 className="text-2xl font-semibold tracking-tight mb-1">
+          Explore on-chain
+        </h2>
+        <p className="text-sm text-zinc-500 mb-4">
+          Primary XRPL explorers and ledger-state tools. Open directly to see
+          who holds what, who&apos;s validating, and what&apos;s trading.
+        </p>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          {[
+            {
+              title: "XRPScan",
+              sub: "Block explorer · accounts, tx, amendments",
+              href: "https://xrpscan.com/",
+            },
+            {
+              title: "XRP Rich List",
+              sub: "Top 10,000 accounts by XRP balance",
+              href: "https://xrpscan.com/balances",
+            },
+            {
+              title: "XRPL Validators",
+              sub: "Default UNL + unlisted validators + uptime",
+              href: "https://xrpscan.com/validators",
+            },
+            {
+              title: "XRPL Amendments",
+              sub: "Full amendment list with live vote counts",
+              href: "https://xrpscan.com/amendments",
+            },
+            {
+              title: "XRPL DEX / AMM",
+              sub: "Native order book + AMM pools",
+              href: "https://xrpscan.com/amm",
+            },
+            {
+              title: "Issued tokens on XRPL",
+              sub: "Every IOU token + trust line activity",
+              href: "https://xrpscan.com/tokens",
+            },
+            {
+              title: "Bithomp",
+              sub: "Alternate explorer · NFT + rich history views",
+              href: "https://bithomp.com/",
+            },
+            {
+              title: "rwa.xyz — XRPL",
+              sub: "Tokenized real-world assets on XRPL",
+              href: "https://app.rwa.xyz/networks/xrp-ledger",
+            },
+            {
+              title: "XRPL.org official",
+              sub: "Protocol documentation + amendment specs",
+              href: "https://xrpl.org/",
+            },
+          ].map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-lg border border-zinc-800 bg-zinc-900/40 hover:border-emerald-500/40 hover:bg-emerald-500/5 transition p-4 block"
+            >
+              <p className="text-sm font-semibold text-zinc-100">
+                {link.title} <span className="text-emerald-400 text-xs">↗</span>
+              </p>
+              <p className="text-[12px] text-zinc-400 mt-1 leading-snug">{link.sub}</p>
+            </a>
           ))}
         </div>
       </section>

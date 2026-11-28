@@ -31,6 +31,7 @@ from crypto_trends.data.store import connect
 log = logging.getLogger(__name__)
 
 XRPL_RPC_URL = "https://xrplcluster.com/"
+XRPSCAN_AMENDMENTS_URL = "https://api.xrpscan.com/api/v1/amendments"
 COINGECKO_RLUSD_URL = (
     "https://api.coingecko.com/api/v3/simple/price"
     "?ids=ripple-usd&vs_currencies=usd&include_market_cap=true"
@@ -39,6 +40,15 @@ SOSOVALUE_XRP_ETF_URL = (
     "https://api.sosovalue.com/openapi/v2/etf/historicalInflowChart"
 )
 RWA_XRPL_URL = "https://app.rwa.xyz/networks/xrp-ledger"
+
+# XRPL default UNL validator count is ~35 as of late 2025. Vote thresholds
+# are 80% of the UNL (currently 27-28), published in the XRPScan amendment
+# payload as `threshold`. We surface both so the UI reads honestly.
+AMENDMENT_HOLD_DAYS = 14
+
+# XRPL timestamps are seconds since the Ripple epoch (2000-01-01 UTC), not
+# the Unix epoch. Add this offset to get a normal Unix timestamp back.
+RIPPLE_EPOCH_OFFSET = 946684800  # seconds between 1970-01-01 and 2000-01-01 UTC
 
 # Metric keys the API and the page know about. Keeping these as a
 # reference catalog makes it obvious what we commit to render.
@@ -72,103 +82,236 @@ class MetricRow:
 # --------------------------------------------------------------------- #
 
 def fetch_amendments() -> list[MetricRow]:
-    """Query the XRPL `feature` admin command via a public cluster.
+    """Pull live amendment status + vote tallies from XRPScan's REST API.
 
-    Returns rows for XLS-65 and XLS-66 plus a validator_count row.
-    `feature` returns `{amendments: {hash: {name, enabled, supported, vetoed, ...}}}`.
-    Public endpoints often reject this as an admin command — if so,
-    we fall back to the already-known activation dates below.
+    Returns one row per tracked amendment (XLS-65, XLS-66, plus any
+    pending amendment the page wants to surface). Each row's value_text
+    is human-readable (e.g. "PASSED — activates Dec 9 2026" or
+    "In voting · 22/27 validators"); sub_text explains what the
+    amendment unlocks on-chain so the UI can render it without extra
+    editorial content.
 
-    A richer path (native vote counts per amendment) requires a trusted
-    validator host that exposes the admin port. For MVP, publishing the
-    enabled/not-enabled plus the published activation date is enough.
+    Falls back to the hard-coded last-known values if XRPScan is down.
     """
-    rows: list[MetricRow] = []
     try:
         with httpx.Client(timeout=HTTP_TIMEOUT, headers=UA) as client:
-            r = client.post(
-                XRPL_RPC_URL,
-                json={"method": "feature", "params": [{}]},
-            )
+            r = client.get(XRPSCAN_AMENDMENTS_URL)
             r.raise_for_status()
-            data = r.json().get("result", {})
-            amendments = data.get("features") or data.get("amendments") or {}
-
-            # The `feature` command often returns 'noPermission' from public
-            # clusters. In that case we still want to publish the
-            # best-known status, so we proceed with manual known dates.
-            if not amendments or data.get("error"):
-                log.info("xrpl.feature: public cluster did not return amendments; using known activation dates")
-                return _known_amendment_rows()
-
-            xls65_enabled = _amendment_enabled(amendments, "SingleAssetVault")
-            xls66_enabled = _amendment_enabled(amendments, "LendingProtocol")
-
-            rows.append(_xls65_row(enabled=xls65_enabled))
-            rows.append(_xls66_row(enabled=xls66_enabled))
-            return rows
-
+            amendments = r.json()
     except Exception as e:
-        log.warning("xrpl.feature fetch failed (%s); using known activation dates", e)
+        log.warning("fetch_amendments via XRPScan failed: %s; using fallback", e)
         return _known_amendment_rows()
 
+    by_name = {a.get("name"): a for a in amendments if isinstance(a, dict)}
+    rows: list[MetricRow] = []
 
-def _amendment_enabled(amendments: dict, name_substring: str) -> bool:
-    """Scan the amendments dict for a name containing `name_substring`."""
-    for _hash, info in amendments.items():
-        if isinstance(info, dict) and name_substring.lower() in (info.get("name") or "").lower():
-            return bool(info.get("enabled"))
-    return False
+    # XLS-65 — SingleAssetVault (lending COLLATERAL primitive)
+    xls65 = by_name.get("SingleAssetVault")
+    if xls65:
+        rows.append(_amendment_row(
+            key="xls_65_status",
+            name="XLS-65 SingleAssetVault",
+            data=xls65,
+            unlocks="Native vault primitive for holding a single asset as "
+                    "collateral. Unblocks on-chain lending, structured products, "
+                    "and tokenized-asset collateralization without custom contracts.",
+        ))
+
+    # XLS-66 — LendingProtocol (the native lending market itself)
+    xls66 = by_name.get("LendingProtocol")
+    if xls66:
+        rows.append(_amendment_row(
+            key="xls_66_status",
+            name="XLS-66 LendingProtocol",
+            data=xls66,
+            unlocks="Native lending market on the XRPL. Lets protocols issue "
+                    "and settle loans in XRP, RLUSD, or any IOU token "
+                    "without wrapping into Ethereum DeFi. Expected to anchor "
+                    "the first wave of on-ledger credit activity in 2027.",
+        ))
+
+    # ConfidentialTransfer (MPT privacy)
+    conf = by_name.get("ConfidentialTransfer")
+    if conf:
+        rows.append(_amendment_row(
+            key="confidential_transfer_status",
+            name="ConfidentialTransfer",
+            data=conf,
+            unlocks="Multi-Purpose Token privacy layer. Enables on-ledger "
+                    "assets whose balances and transfers are hidden to "
+                    "non-authorized parties — a prerequisite for most "
+                    "regulated institutional use cases (payroll, settlement, "
+                    "tokenized securities).",
+        ))
+
+    # DynamicMPT (programmable token terms)
+    dmpt = by_name.get("DynamicMPT")
+    if dmpt:
+        rows.append(_amendment_row(
+            key="dynamic_mpt_status",
+            name="DynamicMPT",
+            data=dmpt,
+            unlocks="Allows an MPT issuer to update token metadata and "
+                    "parameters after issuance. Needed for tokenized assets "
+                    "whose terms change over time (variable-rate notes, "
+                    "redemption schedules, compliance attributes).",
+        ))
+
+    # PermissionDelegation (account-abstraction style)
+    pd = by_name.get("PermissionDelegation")
+    if pd:
+        rows.append(_amendment_row(
+            key="permission_delegation_status",
+            name="PermissionDelegation",
+            data=pd,
+            unlocks="Lets an account delegate specific permissions (e.g. "
+                    "send-only, trade-only) to another account. Enables "
+                    "institutional multi-sig workflows, hot/cold wallet "
+                    "patterns, and keeper bots without exposing root keys.",
+        ))
+
+    # Batch (multi-op atomicity)
+    batch = by_name.get("Batch")
+    if batch:
+        rows.append(_amendment_row(
+            key="batch_status",
+            name="Batch",
+            data=batch,
+            unlocks="Atomic bundling of multiple transactions. One signature, "
+                    "all-or-nothing settlement — the building block for "
+                    "DEX arbitrage, multi-step DeFi flows, and institutional "
+                    "payment baskets.",
+        ))
+
+    # Validator count row — publish the actual observed UNL size. Use the
+    # max `validations` across pending/recent amendments; this is the real
+    # count of validators that have published a vote on at least one
+    # amendment, which is a faithful proxy for the Default UNL size.
+    if amendments:
+        max_validations = max(
+            (int(a.get("validations") or 0) for a in amendments if isinstance(a, dict)),
+            default=0,
+        )
+        max_threshold = max(
+            (int(a.get("threshold") or 0) for a in amendments if isinstance(a, dict)),
+            default=0,
+        )
+        rows.append(MetricRow(
+            metric_key="validator_count",
+            value_text=str(max_validations) if max_validations else "unknown",
+            value_numeric=float(max_validations),
+            sub_text=(
+                f"XRPL Default UNL size (observed). Amendment threshold "
+                f"is {max_threshold}/{max_validations} (≈80%)."
+            ),
+            source="XRPScan amendments API",
+            as_of_date=date.today(),
+        ))
+
+    return rows if rows else _known_amendment_rows()
+
+
+def _amendment_row(key: str, name: str, data: dict, unlocks: str) -> MetricRow:
+    """Build one MetricRow from an XRPScan amendment payload."""
+    enabled = bool(data.get("enabled"))
+    count = int(data.get("count") or 0)
+    threshold = int(data.get("threshold") or 0)
+    validations = int(data.get("validations") or 0)
+    # `majority` is the Unix timestamp (seconds) at which 80% threshold
+    # was first reached. Activation = majority + 14 days.
+    majority_ts = data.get("majority")
+    passed_awaiting = bool(majority_ts) and not enabled
+
+    if enabled:
+        enabled_on = data.get("enabled_on")
+        activation_date = _parse_iso_date(enabled_on) if enabled_on else date.today()
+        return MetricRow(
+            metric_key=key,
+            value_text=f"ACTIVATED on {activation_date.isoformat()}",
+            value_numeric=1.0,
+            sub_text=f"{name}. {unlocks}",
+            source="XRPScan amendments API",
+            as_of_date=activation_date,
+        )
+    if passed_awaiting:
+        # XRPScan returns `majority` in Ripple-epoch seconds. Convert to Unix.
+        majority_dt = datetime.fromtimestamp(int(majority_ts) + RIPPLE_EPOCH_OFFSET)
+        activation_dt = majority_dt + _timedelta_days(AMENDMENT_HOLD_DAYS)
+        return MetricRow(
+            metric_key=key,
+            value_text=(
+                f"PASSED — activates {activation_dt.strftime('%b %-d %Y')} "
+                f"({count}/{threshold} of {validations} validators)"
+            ),
+            value_numeric=0.5,
+            sub_text=(
+                f"{name}. Majority reached {majority_dt.strftime('%b %-d %Y')}; "
+                f"14-day activation hold in progress. "
+                f"What this unlocks: {unlocks}"
+            ),
+            source="XRPScan amendments API",
+            as_of_date=majority_dt.date(),
+        )
+    # Still in voting
+    return MetricRow(
+        metric_key=key,
+        value_text=f"In voting · {count}/{threshold} of {validations} validators",
+        value_numeric=0.0,
+        sub_text=(
+            f"{name}. Needs {max(0, threshold - count)} more vote(s) to reach "
+            f"80% threshold. What this unlocks: {unlocks}"
+        ),
+        source="XRPScan amendments API",
+        as_of_date=date.today(),
+    )
+
+
+def _parse_iso_date(s: str) -> date:
+    """Best-effort parse of an ISO-ish date string to a date."""
+    try:
+        return datetime.fromisoformat(s.replace("Z", "+00:00")).date()
+    except Exception:
+        return date.today()
+
+
+def _timedelta_days(n: int):
+    from datetime import timedelta
+    return timedelta(days=n)
 
 
 def _known_amendment_rows() -> list[MetricRow]:
-    """Fallback: publish the status we last verified via research.
+    """Fallback for when XRPScan is unreachable.
 
-    Sourced Nov 27 2026: XLS-65 majority Nov 25 (activates Dec 9),
-    XLS-66 majority Nov 27 (activates Dec 11). Replace when the
-    JSON-RPC path works or when activation date passes.
+    Status as of Nov 27 2026 (last verified via research):
+      - XLS-65 SingleAssetVault: PASSED majority Nov 25, activates Dec 9
+      - XLS-66 LendingProtocol: PASSED majority Nov 27, activates Dec 11
     """
-    return [_xls65_row(enabled=False), _xls66_row(enabled=False)]
-
-
-def _xls65_row(enabled: bool) -> MetricRow:
-    if enabled:
-        return MetricRow(
+    return [
+        MetricRow(
             metric_key="xls_65_status",
-            value_text="ACTIVATED",
-            value_numeric=1.0,
-            sub_text="Lending collateral primitive is live on mainnet.",
-            source="XRPL feature command",
-            as_of_date=date.today(),
-        )
-    return MetricRow(
-        metric_key="xls_65_status",
-        value_text="PASSED — activates Dec 9 2026",
-        value_numeric=0.0,
-        sub_text="Validator majority reached Nov 25 2026; 14-day activation hold in progress.",
-        source="XRPL Foundation",
-        as_of_date=date(2026, 11, 25),
-    )
-
-
-def _xls66_row(enabled: bool) -> MetricRow:
-    if enabled:
-        return MetricRow(
+            value_text="PASSED — activates Dec 9 2026",
+            value_numeric=0.5,
+            sub_text=(
+                "XLS-65 SingleAssetVault. Validator majority reached Nov 25 2026; "
+                "14-day activation hold. What this unlocks: native collateral "
+                "primitive for on-chain lending and tokenized-asset wrappers."
+            ),
+            source="XRPL Foundation (cached)",
+            as_of_date=date(2026, 11, 25),
+        ),
+        MetricRow(
             metric_key="xls_66_status",
-            value_text="ACTIVATED",
-            value_numeric=1.0,
-            sub_text="Native XRPL lending is live on mainnet.",
-            source="XRPL feature command",
-            as_of_date=date.today(),
-        )
-    return MetricRow(
-        metric_key="xls_66_status",
-        value_text="PASSED — activates Dec 11 2026",
-        value_numeric=0.0,
-        sub_text="29/35 validator majority reached Nov 27 2026; 14-day activation hold.",
-        source="XRPL Foundation",
-        as_of_date=date(2026, 11, 27),
-    )
+            value_text="PASSED — activates Dec 11 2026",
+            value_numeric=0.5,
+            sub_text=(
+                "XLS-66 LendingProtocol. 29/35 validator majority reached Nov 27 2026. "
+                "What this unlocks: native lending market on XRPL — the first "
+                "wave of on-ledger credit activity."
+            ),
+            source="XRPL Foundation (cached)",
+            as_of_date=date(2026, 11, 27),
+        ),
+    ]
 
 
 def fetch_rlusd_supply() -> Optional[MetricRow]:
