@@ -713,7 +713,7 @@ export default function UtilityHubPage() {
 
       {/* Token cards */}
       <section className="max-w-5xl mx-auto px-4 md:px-6 pb-10">
-        <h2 className="text-2xl font-semibold tracking-tight mb-1">
+        <h2 className="text-xl md:text-2xl font-semibold tracking-tight mb-1">
           Token cards
         </h2>
         <p className="text-sm text-zinc-500 mb-6">

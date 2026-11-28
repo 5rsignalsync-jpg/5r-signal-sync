@@ -267,7 +267,7 @@ function TierCard({
         <span className="text-[10px] uppercase tracking-widest text-emerald-400 font-semibold">
           {tier}
         </span>
-        <h2 className="text-xl md:text-2xl font-semibold tracking-tight text-zinc-100">{title}</h2>
+        <h2 className="text-xl md:text-xl md:text-2xl font-semibold tracking-tight text-zinc-100">{title}</h2>
       </div>
       <p className="text-sm text-zinc-400 mb-4 max-w-2xl leading-relaxed">{subtitle}</p>
       <ul className="space-y-3">
@@ -461,7 +461,7 @@ export default function XrpStarterPage() {
           <span className="text-[10px] uppercase tracking-widest text-rose-400 font-semibold">
             The other half
           </span>
-          <h2 className="text-xl md:text-2xl font-semibold tracking-tight text-zinc-100">
+          <h2 className="text-xl md:text-xl md:text-2xl font-semibold tracking-tight text-zinc-100">
             What to avoid
           </h2>
         </div>

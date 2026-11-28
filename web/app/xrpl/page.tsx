@@ -558,12 +558,12 @@ export default async function XrplTrackerPage() {
       </section>
 
       {/* NOW — live snapshot */}
-      <section id="now" className="max-w-5xl mx-auto px-4 md:px-6 pb-10">
-        <div className="flex items-baseline justify-between mb-4">
-          <h2 className="text-2xl font-semibold tracking-tight">
+      <section id="now" className="max-w-5xl mx-auto px-4 md:px-6 pb-10 scroll-mt-8">
+        <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 sm:gap-4 mb-4">
+          <h2 className="text-xl md:text-xl md:text-2xl font-semibold tracking-tight">
             NOW — Current adoption snapshot
           </h2>
-          <p className="text-xs text-zinc-500">
+          <p className="text-[11px] md:text-xs text-zinc-500 sm:whitespace-nowrap">
             {formatLastRefresh(last_refresh)}
           </p>
         </div>
@@ -576,11 +576,14 @@ export default async function XrplTrackerPage() {
 
       {/* Year-over-year */}
       <section className="max-w-5xl mx-auto px-4 md:px-6 pb-10">
-        <h2 className="text-2xl font-semibold tracking-tight mb-4">
+        <h2 className="text-xl md:text-2xl font-semibold tracking-tight mb-1">
           Year-over-year — Nov 2025 → Nov 2026
         </h2>
+        <p className="text-[11px] text-zinc-500 mb-3 md:hidden">
+          ← swipe table →
+        </p>
         <div className="overflow-x-auto rounded-lg border border-zinc-800">
-          <table className="w-full text-sm">
+          <table className="w-full text-sm min-w-[560px]">
             <thead className="bg-zinc-900/60 text-[10px] uppercase tracking-wider text-zinc-500">
               <tr>
                 <th className="text-left py-2 px-3 font-normal">Metric</th>
@@ -607,7 +610,7 @@ export default async function XrplTrackerPage() {
 
       {/* Protocol status */}
       <section className="max-w-5xl mx-auto px-4 md:px-6 pb-10">
-        <h2 className="text-2xl font-semibold tracking-tight mb-1">
+        <h2 className="text-xl md:text-2xl font-semibold tracking-tight mb-1">
           Protocol status — amendments + roadmap
         </h2>
         <p className="text-sm text-zinc-500 mb-4">
@@ -635,7 +638,7 @@ export default async function XrplTrackerPage() {
 
       {/* Explore on-chain */}
       <section className="max-w-5xl mx-auto px-4 md:px-6 pb-10">
-        <h2 className="text-2xl font-semibold tracking-tight mb-1">
+        <h2 className="text-xl md:text-2xl font-semibold tracking-tight mb-1">
           Explore on-chain
         </h2>
         <p className="text-sm text-zinc-500 mb-4">
@@ -708,15 +711,18 @@ export default async function XrplTrackerPage() {
 
       {/* Pipeline */}
       <section className="max-w-5xl mx-auto px-4 md:px-6 pb-10">
-        <h2 className="text-2xl font-semibold tracking-tight mb-1">
+        <h2 className="text-xl md:text-2xl font-semibold tracking-tight mb-1">
           PIPELINE — announced but not fully live
         </h2>
-        <p className="text-sm text-zinc-500 mb-4">
+        <p className="text-sm text-zinc-500 mb-1">
           Every row is a named integration or product. Status reflects the
           latest public disclosure.
         </p>
+        <p className="text-[11px] text-zinc-500 mb-3 md:hidden">
+          ← swipe table →
+        </p>
         <div className="overflow-x-auto rounded-lg border border-zinc-800">
-          <table className="w-full text-sm">
+          <table className="w-full text-sm min-w-[720px]">
             <thead className="bg-zinc-900/60 text-[10px] uppercase tracking-wider text-zinc-500">
               <tr>
                 <th className="text-left py-2 px-3 font-normal">Who</th>
@@ -762,7 +768,7 @@ export default async function XrplTrackerPage() {
 
       {/* TO-GET-THERE — gap analysis */}
       <section id="gap" className="max-w-5xl mx-auto px-4 md:px-6 pb-10">
-        <h2 className="text-2xl font-semibold tracking-tight mb-1">
+        <h2 className="text-xl md:text-2xl font-semibold tracking-tight mb-1">
           TO-GET-THERE — what has to happen for each XRP price target
         </h2>
         <p className="text-sm text-zinc-500 mb-4">
