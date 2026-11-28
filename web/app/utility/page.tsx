@@ -430,13 +430,13 @@ const CROSS_CRYPTO_LINKS: Link[] = [
 
 function TokenCard({ t }: { t: Token }) {
   return (
-    <article className="rounded-xl border border-zinc-800 bg-zinc-900/40 p-6">
+    <article className="rounded-xl border border-zinc-800 bg-zinc-900/40 p-4 md:p-6">
       {/* Header */}
-      <div className="flex items-baseline justify-between gap-4 mb-3 flex-wrap">
-        <div>
-          <h3 className="text-2xl font-bold tracking-tight text-emerald-100">
+      <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-3 mb-3">
+        <div className="min-w-0">
+          <h3 className="text-xl md:text-2xl font-bold tracking-tight text-emerald-100 break-words">
             {t.ticker}{" "}
-            <span className="text-base font-normal text-zinc-500">— {t.name}</span>
+            <span className="text-sm md:text-base font-normal text-zinc-500">— {t.name}</span>
           </h3>
           <p className="text-[11px] uppercase tracking-wider text-zinc-500 mt-1">
             {t.chain}
@@ -445,7 +445,7 @@ function TokenCard({ t }: { t: Token }) {
         {t.deeperLink && (
           <Link
             href={t.deeperLink.href}
-            className="inline-flex items-center justify-center px-3 py-1.5 rounded-md bg-emerald-500/20 border border-emerald-500/40 text-emerald-100 hover:bg-emerald-500/30 text-xs font-medium whitespace-nowrap"
+            className="inline-flex items-center justify-center px-3 py-2 rounded-md bg-emerald-500/20 border border-emerald-500/40 text-emerald-100 hover:bg-emerald-500/30 text-xs font-medium whitespace-nowrap self-start min-h-[36px]"
           >
             {t.deeperLink.label}
           </Link>
@@ -538,12 +538,12 @@ function stateBadge(state: "confirmed" | "fake" | "speculation" | "indirect") {
 
 function WatchCallout({ watch }: { watch: NonNullable<Token["watch"]> }) {
   return (
-    <div className="mt-5 rounded-lg border border-amber-500/30 bg-amber-500/5 p-5">
-      <div className="flex items-baseline justify-between gap-3 mb-3 flex-wrap">
+    <div className="mt-5 rounded-lg border border-amber-500/30 bg-amber-500/5 p-4 md:p-5">
+      <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2 mb-3">
         <h4 className="text-base font-semibold tracking-tight text-amber-100">
           🔭 {watch.title}
         </h4>
-        <span className="text-[11px] uppercase tracking-wider text-amber-300 font-semibold">
+        <span className="text-[11px] uppercase tracking-wider text-amber-300 font-semibold self-start sm:self-auto">
           {watch.status}
         </span>
       </div>
@@ -646,15 +646,15 @@ export default function UtilityHubPage() {
   return (
     <main className="min-h-screen bg-zinc-950 text-zinc-100">
       {/* Hero */}
-      <section className="max-w-5xl mx-auto px-6 pt-16 pb-10">
+      <section className="max-w-5xl mx-auto px-4 md:px-6 pt-10 md:pt-16 pb-8 md:pb-10">
         <p className="text-xs uppercase tracking-widest text-emerald-400 mb-3">
           The Utility Token Hub · One-stop research
         </p>
-        <h1 className="text-3xl md:text-5xl font-semibold tracking-tight mb-4 leading-tight">
+        <h1 className="text-2xl sm:text-3xl md:text-5xl font-semibold tracking-tight mb-4 leading-tight">
           Every utility token worth watching —{" "}
           <span className="text-emerald-300">curated, not comprehensive</span>
         </h1>
-        <p className="text-lg md:text-xl text-zinc-300 leading-relaxed mb-6 max-w-3xl">
+        <p className="text-base md:text-xl text-zinc-300 leading-relaxed mb-6 max-w-3xl">
           One card per token. Plain-English thesis. The handful of institutional
           integrations that actually move the asset. Primary-source explorers,
           foundations, and data dashboards. No affiliate links, no price
@@ -665,28 +665,28 @@ export default function UtilityHubPage() {
             <a
               key={t.ticker}
               href={`#${t.ticker.toLowerCase()}`}
-              className="inline-flex items-center justify-center px-3 py-1.5 rounded-md bg-zinc-800 border border-zinc-700 text-zinc-200 hover:border-emerald-500/40 hover:text-emerald-200 text-xs font-semibold tabular-nums"
+              className="inline-flex items-center justify-center px-3 py-2 rounded-md bg-zinc-800 border border-zinc-700 text-zinc-200 hover:border-emerald-500/40 hover:text-emerald-200 text-xs font-semibold tabular-nums min-w-[44px] min-h-[36px]"
             >
               {t.ticker}
             </a>
           ))}
         </div>
-        <div className="flex flex-col sm:flex-row gap-3">
+        <div className="flex flex-col sm:flex-row gap-2 sm:gap-3">
           <Link
             href="/xrpl"
-            className="inline-flex items-center justify-center px-5 py-2.5 rounded-md bg-emerald-500/20 border border-emerald-500/40 text-emerald-100 hover:bg-emerald-500/30 text-sm font-medium"
+            className="inline-flex items-center justify-center px-4 py-3 rounded-md bg-emerald-500/20 border border-emerald-500/40 text-emerald-100 hover:bg-emerald-500/30 text-sm font-medium min-h-[44px]"
           >
             Live XRPL tracker →
           </Link>
           <Link
             href="/xrp-starter"
-            className="inline-flex items-center justify-center px-5 py-2.5 rounded-md bg-zinc-800 border border-zinc-700 text-zinc-100 hover:bg-zinc-700 text-sm font-medium"
+            className="inline-flex items-center justify-center px-4 py-3 rounded-md bg-zinc-800 border border-zinc-700 text-zinc-100 hover:bg-zinc-700 text-sm font-medium min-h-[44px]"
           >
             Honest XRP starter kit →
           </Link>
           <Link
             href="/sign-up?utm_source=utility-hub"
-            className="inline-flex items-center justify-center px-5 py-2.5 rounded-md bg-zinc-800 border border-zinc-700 text-zinc-100 hover:bg-zinc-700 text-sm font-medium"
+            className="inline-flex items-center justify-center px-4 py-3 rounded-md bg-zinc-800 border border-zinc-700 text-zinc-100 hover:bg-zinc-700 text-sm font-medium min-h-[44px]"
           >
             Get the weekly digest →
           </Link>
@@ -694,7 +694,7 @@ export default function UtilityHubPage() {
       </section>
 
       {/* Common XRP/XRPL resource grid — fast bookmarks for the XRP-maxi reader */}
-      <section className="max-w-5xl mx-auto px-6 pb-4">
+      <section className="max-w-5xl mx-auto px-4 md:px-6 pb-4">
         <CommonLinks
           title="XRP + XRPL — commonly visited"
           subtitle="The bookmarks that actually earn a spot on your browser's start page."
@@ -703,7 +703,7 @@ export default function UtilityHubPage() {
       </section>
 
       {/* Cross-crypto data layer */}
-      <section className="max-w-5xl mx-auto px-6">
+      <section className="max-w-5xl mx-auto px-4 md:px-6">
         <CommonLinks
           title="Cross-chain data + research"
           subtitle="Primary data sources that work across every token on this page."
@@ -712,7 +712,7 @@ export default function UtilityHubPage() {
       </section>
 
       {/* Token cards */}
-      <section className="max-w-5xl mx-auto px-6 pb-10">
+      <section className="max-w-5xl mx-auto px-4 md:px-6 pb-10">
         <h2 className="text-2xl font-semibold tracking-tight mb-1">
           Token cards
         </h2>
@@ -730,7 +730,7 @@ export default function UtilityHubPage() {
       </section>
 
       {/* CTA */}
-      <section className="max-w-3xl mx-auto px-6 pb-10">
+      <section className="max-w-3xl mx-auto px-4 md:px-6 pb-10">
         <div className="rounded-lg border border-emerald-500/30 bg-emerald-500/5 p-6 text-center">
           <h2 className="text-xl font-semibold tracking-tight mb-2">
             Want the live tracker for all of this?
@@ -751,7 +751,7 @@ export default function UtilityHubPage() {
       </section>
 
       {/* Disclaimer */}
-      <section className="max-w-5xl mx-auto px-6 pb-16 text-[12px] text-zinc-500">
+      <section className="max-w-5xl mx-auto px-4 md:px-6 pb-16 text-[12px] text-zinc-500">
         <h3 className="text-sm uppercase tracking-wider text-zinc-400 mb-3">
           How we picked these
         </h3>

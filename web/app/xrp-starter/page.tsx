@@ -263,11 +263,11 @@ function TierCard({
 }) {
   return (
     <section className="mb-8">
-      <div className="flex items-baseline gap-3 mb-1">
+      <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 mb-1">
         <span className="text-[10px] uppercase tracking-widest text-emerald-400 font-semibold">
           {tier}
         </span>
-        <h2 className="text-2xl font-semibold tracking-tight text-zinc-100">{title}</h2>
+        <h2 className="text-xl md:text-2xl font-semibold tracking-tight text-zinc-100">{title}</h2>
       </div>
       <p className="text-sm text-zinc-400 mb-4 max-w-2xl leading-relaxed">{subtitle}</p>
       <ul className="space-y-3">
@@ -305,32 +305,32 @@ export default function XrpStarterPage() {
   return (
     <main className="min-h-screen bg-zinc-950 text-zinc-100">
       {/* Hero */}
-      <section className="max-w-4xl mx-auto px-6 pt-16 pb-10">
+      <section className="max-w-4xl mx-auto px-4 md:px-6 pt-10 md:pt-16 pb-8 md:pb-10">
         <p className="text-xs uppercase tracking-widest text-emerald-400 mb-3">
           Free · The Honest XRP Starter Kit
         </p>
-        <h1 className="text-3xl md:text-5xl font-semibold tracking-tight mb-5 leading-tight">
+        <h1 className="text-2xl sm:text-3xl md:text-5xl font-semibold tracking-tight mb-5 leading-tight">
           The XRP reading list{" "}
           <span className="text-emerald-300">
             without the $500 price-target hype
           </span>
         </h1>
-        <p className="text-lg md:text-xl text-zinc-300 leading-relaxed mb-6 max-w-3xl">
+        <p className="text-base md:text-xl text-zinc-300 leading-relaxed mb-6 max-w-3xl">
           Every link here is a primary source, a reputable outlet, or a transparent
           data shop. Tiered by trust. Dated where it matters. Zero affiliate links.
           Zero anonymous influencer videos. Built for people who actually hold XRP
           as part of a serious portfolio.
         </p>
-        <div className="flex flex-col sm:flex-row gap-3 mb-6">
+        <div className="flex flex-col sm:flex-row gap-2 sm:gap-3 mb-6">
           <Link
             href="/sign-up?utm_source=xrp-starter"
-            className="inline-flex items-center justify-center px-5 py-3 rounded-md bg-emerald-500/20 border border-emerald-500/40 text-emerald-100 hover:bg-emerald-500/30 text-sm font-medium"
+            className="inline-flex items-center justify-center px-4 py-3 rounded-md bg-emerald-500/20 border border-emerald-500/40 text-emerald-100 hover:bg-emerald-500/30 text-sm font-medium min-h-[44px]"
           >
             Get the weekly XRP update → free
           </Link>
           <Link
             href="/xrpl"
-            className="inline-flex items-center justify-center px-5 py-3 rounded-md bg-zinc-800 border border-zinc-700 text-zinc-100 hover:bg-zinc-700 text-sm font-medium"
+            className="inline-flex items-center justify-center px-4 py-3 rounded-md bg-zinc-800 border border-zinc-700 text-zinc-100 hover:bg-zinc-700 text-sm font-medium min-h-[44px]"
           >
             See the live XRPL adoption tracker →
           </Link>
@@ -347,7 +347,7 @@ export default function XrpStarterPage() {
       </section>
 
       {/* Why this is different */}
-      <section className="max-w-4xl mx-auto px-6 pb-10">
+      <section className="max-w-4xl mx-auto px-4 md:px-6 pb-10">
         <div className="rounded-lg border border-emerald-500/20 bg-emerald-500/5 p-6">
           <h2 className="text-lg font-semibold tracking-tight mb-3 text-emerald-100">
             How this kit is different
@@ -395,7 +395,7 @@ export default function XrpStarterPage() {
       </section>
 
       {/* Tiered sources */}
-      <section className="max-w-4xl mx-auto px-6">
+      <section className="max-w-4xl mx-auto px-4 md:px-6">
         <TierCard
           tier="Tier 1"
           title="Primary sources — read these first"
@@ -417,7 +417,7 @@ export default function XrpStarterPage() {
       </section>
 
       {/* Mid-page CTA */}
-      <section className="max-w-4xl mx-auto px-6 pb-10">
+      <section className="max-w-4xl mx-auto px-4 md:px-6 pb-10">
         <div className="rounded-lg border border-emerald-500/30 bg-emerald-500/5 p-6 text-center">
           <h2 className="text-lg font-semibold tracking-tight mb-2">
             Want the live data behind all of this?
@@ -440,7 +440,7 @@ export default function XrpStarterPage() {
       </section>
 
       {/* Where to buy + custody */}
-      <section className="max-w-4xl mx-auto px-6">
+      <section className="max-w-4xl mx-auto px-4 md:px-6">
         <TierCard
           tier="Logistics"
           title="Where to buy — US-regulated venues"
@@ -456,12 +456,12 @@ export default function XrpStarterPage() {
       </section>
 
       {/* Red flags */}
-      <section className="max-w-4xl mx-auto px-6 pb-10">
-        <div className="flex items-baseline gap-3 mb-1">
+      <section className="max-w-4xl mx-auto px-4 md:px-6 pb-10">
+        <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 mb-1">
           <span className="text-[10px] uppercase tracking-widest text-rose-400 font-semibold">
             The other half
           </span>
-          <h2 className="text-2xl font-semibold tracking-tight text-zinc-100">
+          <h2 className="text-xl md:text-2xl font-semibold tracking-tight text-zinc-100">
             What to avoid
           </h2>
         </div>
@@ -484,7 +484,7 @@ export default function XrpStarterPage() {
       </section>
 
       {/* Final CTA */}
-      <section className="max-w-3xl mx-auto px-6 pb-16">
+      <section className="max-w-3xl mx-auto px-4 md:px-6 pb-16">
         <div className="rounded-lg border border-emerald-500/30 bg-emerald-500/5 p-6 text-center">
           <h2 className="text-xl font-semibold tracking-tight mb-2">
             Get the weekly honest XRP update
@@ -508,7 +508,7 @@ export default function XrpStarterPage() {
       </section>
 
       {/* Disclaimer */}
-      <section className="max-w-4xl mx-auto px-6 pb-16 text-[12px] text-zinc-500">
+      <section className="max-w-4xl mx-auto px-4 md:px-6 pb-16 text-[12px] text-zinc-500">
         <h3 className="text-sm uppercase tracking-wider text-zinc-400 mb-3">
           About this kit
         </h3>

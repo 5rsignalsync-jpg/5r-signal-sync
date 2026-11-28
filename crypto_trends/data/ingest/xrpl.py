@@ -18,6 +18,7 @@ beats fabricated data.
 
 from __future__ import annotations
 
+import json
 import logging
 import re
 from dataclasses import dataclass
@@ -32,6 +33,7 @@ log = logging.getLogger(__name__)
 
 XRPL_RPC_URL = "https://xrplcluster.com/"
 XRPSCAN_AMENDMENTS_URL = "https://api.xrpscan.com/api/v1/amendments"
+XRPSCAN_AMENDMENT_DETAIL_URL = "https://api.xrpscan.com/api/v1/amendment/{amendment_id}"
 COINGECKO_RLUSD_URL = (
     "https://api.coingecko.com/api/v3/simple/price"
     "?ids=ripple-usd&vs_currencies=usd&include_market_cap=true"
@@ -75,6 +77,9 @@ class MetricRow:
     sub_text: Optional[str]
     source: str
     as_of_date: Optional[date] = None
+    # Optional structured payload — used for amendment voter lists so the
+    # /xrpl page can render per-validator vote status. JSON-serialized.
+    extra_json: Optional[str] = None
 
 
 # --------------------------------------------------------------------- #
@@ -87,9 +92,9 @@ def fetch_amendments() -> list[MetricRow]:
     Returns one row per tracked amendment (XLS-65, XLS-66, plus any
     pending amendment the page wants to surface). Each row's value_text
     is human-readable (e.g. "PASSED — activates Dec 9 2026" or
-    "In voting · 22/27 validators"); sub_text explains what the
-    amendment unlocks on-chain so the UI can render it without extra
-    editorial content.
+    "22 YES votes · 5 more needed to pass"); sub_text explains what the
+    amendment unlocks on-chain. extra_json carries the per-validator
+    voter list (domains) so the UI can show who has voted so far.
 
     Falls back to the hard-coded last-known values if XRPScan is down.
     """
@@ -103,84 +108,75 @@ def fetch_amendments() -> list[MetricRow]:
         return _known_amendment_rows()
 
     by_name = {a.get("name"): a for a in amendments if isinstance(a, dict)}
+
+    tracked: list[tuple[str, str, str, str]] = [
+        # (api_name, metric_key, display_name, unlocks)
+        (
+            "SingleAssetVault",
+            "xls_65_status",
+            "XLS-65 SingleAssetVault",
+            "Native vault primitive for holding a single asset as collateral. "
+            "Unblocks on-chain lending, structured products, and tokenized-asset "
+            "collateralization without custom contracts.",
+        ),
+        (
+            "LendingProtocol",
+            "xls_66_status",
+            "XLS-66 LendingProtocol",
+            "Native lending market on the XRPL. Lets protocols issue and settle "
+            "loans in XRP, RLUSD, or any IOU token without wrapping into Ethereum "
+            "DeFi. Expected to anchor the first wave of on-ledger credit activity in 2027.",
+        ),
+        (
+            "ConfidentialTransfer",
+            "confidential_transfer_status",
+            "ConfidentialTransfer",
+            "Multi-Purpose Token privacy layer. Enables on-ledger assets whose "
+            "balances and transfers are hidden to non-authorized parties — a "
+            "prerequisite for most regulated institutional use cases (payroll, "
+            "settlement, tokenized securities).",
+        ),
+        (
+            "DynamicMPT",
+            "dynamic_mpt_status",
+            "DynamicMPT",
+            "Allows an MPT issuer to update token metadata and parameters after "
+            "issuance. Needed for tokenized assets whose terms change over time "
+            "(variable-rate notes, redemption schedules, compliance attributes).",
+        ),
+        (
+            "PermissionDelegation",
+            "permission_delegation_status",
+            "PermissionDelegation",
+            "Lets an account delegate specific permissions (e.g. send-only, "
+            "trade-only) to another account. Enables institutional multi-sig "
+            "workflows, hot/cold wallet patterns, and keeper bots without "
+            "exposing root keys.",
+        ),
+        (
+            "Batch",
+            "batch_status",
+            "Batch",
+            "Atomic bundling of multiple transactions. One signature, "
+            "all-or-nothing settlement — the building block for DEX arbitrage, "
+            "multi-step DeFi flows, and institutional payment baskets.",
+        ),
+    ]
+
     rows: list[MetricRow] = []
-
-    # XLS-65 — SingleAssetVault (lending COLLATERAL primitive)
-    xls65 = by_name.get("SingleAssetVault")
-    if xls65:
+    for api_name, key, display_name, unlocks in tracked:
+        data = by_name.get(api_name)
+        if not data:
+            continue
+        # Enrich with voter list from the per-amendment detail endpoint.
+        # Non-fatal if it fails — amendment row renders without voter detail.
+        voters = _fetch_voters(data.get("amendment_id"))
         rows.append(_amendment_row(
-            key="xls_65_status",
-            name="XLS-65 SingleAssetVault",
-            data=xls65,
-            unlocks="Native vault primitive for holding a single asset as "
-                    "collateral. Unblocks on-chain lending, structured products, "
-                    "and tokenized-asset collateralization without custom contracts.",
-        ))
-
-    # XLS-66 — LendingProtocol (the native lending market itself)
-    xls66 = by_name.get("LendingProtocol")
-    if xls66:
-        rows.append(_amendment_row(
-            key="xls_66_status",
-            name="XLS-66 LendingProtocol",
-            data=xls66,
-            unlocks="Native lending market on the XRPL. Lets protocols issue "
-                    "and settle loans in XRP, RLUSD, or any IOU token "
-                    "without wrapping into Ethereum DeFi. Expected to anchor "
-                    "the first wave of on-ledger credit activity in 2027.",
-        ))
-
-    # ConfidentialTransfer (MPT privacy)
-    conf = by_name.get("ConfidentialTransfer")
-    if conf:
-        rows.append(_amendment_row(
-            key="confidential_transfer_status",
-            name="ConfidentialTransfer",
-            data=conf,
-            unlocks="Multi-Purpose Token privacy layer. Enables on-ledger "
-                    "assets whose balances and transfers are hidden to "
-                    "non-authorized parties — a prerequisite for most "
-                    "regulated institutional use cases (payroll, settlement, "
-                    "tokenized securities).",
-        ))
-
-    # DynamicMPT (programmable token terms)
-    dmpt = by_name.get("DynamicMPT")
-    if dmpt:
-        rows.append(_amendment_row(
-            key="dynamic_mpt_status",
-            name="DynamicMPT",
-            data=dmpt,
-            unlocks="Allows an MPT issuer to update token metadata and "
-                    "parameters after issuance. Needed for tokenized assets "
-                    "whose terms change over time (variable-rate notes, "
-                    "redemption schedules, compliance attributes).",
-        ))
-
-    # PermissionDelegation (account-abstraction style)
-    pd = by_name.get("PermissionDelegation")
-    if pd:
-        rows.append(_amendment_row(
-            key="permission_delegation_status",
-            name="PermissionDelegation",
-            data=pd,
-            unlocks="Lets an account delegate specific permissions (e.g. "
-                    "send-only, trade-only) to another account. Enables "
-                    "institutional multi-sig workflows, hot/cold wallet "
-                    "patterns, and keeper bots without exposing root keys.",
-        ))
-
-    # Batch (multi-op atomicity)
-    batch = by_name.get("Batch")
-    if batch:
-        rows.append(_amendment_row(
-            key="batch_status",
-            name="Batch",
-            data=batch,
-            unlocks="Atomic bundling of multiple transactions. One signature, "
-                    "all-or-nothing settlement — the building block for "
-                    "DEX arbitrage, multi-step DeFi flows, and institutional "
-                    "payment baskets.",
+            key=key,
+            name=display_name,
+            data=data,
+            unlocks=unlocks,
+            voters=voters,
         ))
 
     # Validator count row — publish the actual observed UNL size. Use the
@@ -211,16 +207,27 @@ def fetch_amendments() -> list[MetricRow]:
     return rows if rows else _known_amendment_rows()
 
 
-def _amendment_row(key: str, name: str, data: dict, unlocks: str) -> MetricRow:
+def _amendment_row(
+    key: str,
+    name: str,
+    data: dict,
+    unlocks: str,
+    voters: Optional[list[dict]] = None,
+) -> MetricRow:
     """Build one MetricRow from an XRPScan amendment payload."""
     enabled = bool(data.get("enabled"))
     count = int(data.get("count") or 0)
     threshold = int(data.get("threshold") or 0)
     validations = int(data.get("validations") or 0)
-    # `majority` is the Unix timestamp (seconds) at which 80% threshold
-    # was first reached. Activation = majority + 14 days.
+    needed = max(0, threshold - count)
+    # `majority` is the Ripple-epoch timestamp at which 80% threshold
+    # was first reached. Activation = majority + 14 days (Unix).
     majority_ts = data.get("majority")
     passed_awaiting = bool(majority_ts) and not enabled
+
+    # Build the voter payload once — reused for the extra_json field.
+    extra_payload = _build_voter_payload(data, voters, count, threshold, validations)
+    extra_json = json.dumps(extra_payload) if extra_payload else None
 
     if enabled:
         enabled_on = data.get("enabled_on")
@@ -232,16 +239,16 @@ def _amendment_row(key: str, name: str, data: dict, unlocks: str) -> MetricRow:
             sub_text=f"{name}. {unlocks}",
             source="XRPScan amendments API",
             as_of_date=activation_date,
+            extra_json=extra_json,
         )
     if passed_awaiting:
-        # XRPScan returns `majority` in Ripple-epoch seconds. Convert to Unix.
         majority_dt = datetime.fromtimestamp(int(majority_ts) + RIPPLE_EPOCH_OFFSET)
         activation_dt = majority_dt + _timedelta_days(AMENDMENT_HOLD_DAYS)
         return MetricRow(
             metric_key=key,
             value_text=(
                 f"PASSED — activates {activation_dt.strftime('%b %-d %Y')} "
-                f"({count}/{threshold} of {validations} validators)"
+                f"({count} of {validations} validators · {threshold} needed)"
             ),
             value_numeric=0.5,
             sub_text=(
@@ -251,19 +258,85 @@ def _amendment_row(key: str, name: str, data: dict, unlocks: str) -> MetricRow:
             ),
             source="XRPScan amendments API",
             as_of_date=majority_dt.date(),
+            extra_json=extra_json,
         )
-    # Still in voting
+    # Still in voting — surface the live tally and "N more needed" in the headline.
     return MetricRow(
         metric_key=key,
-        value_text=f"In voting · {count}/{threshold} of {validations} validators",
+        value_text=(
+            f"{count} YES votes · {needed} more needed to pass "
+            f"(threshold {threshold} of {validations} validators)"
+        ),
         value_numeric=0.0,
         sub_text=(
-            f"{name}. Needs {max(0, threshold - count)} more vote(s) to reach "
-            f"80% threshold. What this unlocks: {unlocks}"
+            f"{name}. What this unlocks: {unlocks}"
         ),
         source="XRPScan amendments API",
         as_of_date=date.today(),
+        extra_json=extra_json,
     )
+
+
+def _fetch_voters(amendment_id: Optional[str]) -> Optional[list[dict]]:
+    """Hit XRPScan's per-amendment endpoint to pull the YES-voter list.
+
+    Returns a list of {master_key, domain} dicts, or None if the fetch
+    fails. Non-fatal — the parent row still renders without voters.
+    """
+    if not amendment_id:
+        return None
+    try:
+        with httpx.Client(timeout=HTTP_TIMEOUT, headers=UA) as client:
+            r = client.get(XRPSCAN_AMENDMENT_DETAIL_URL.format(amendment_id=amendment_id))
+            r.raise_for_status()
+            payload = r.json()
+            return payload.get("voters") or []
+    except Exception as e:
+        log.warning("fetch voter list for %s failed: %s", amendment_id, e)
+        return None
+
+
+def _build_voter_payload(
+    data: dict,
+    voters: Optional[list[dict]],
+    count: int,
+    threshold: int,
+    validations: int,
+) -> Optional[dict]:
+    """Shape the voter data for frontend consumption.
+
+    Returns a dict with:
+      - voters_yes: [{"domain": "...", "master_key": "..."}, ...]
+      - count, threshold, validations, needed
+      - majority_hint: brief activation hint when applicable
+    """
+    if not data:
+        return None
+    needed = max(0, threshold - count)
+    voter_list = []
+    if voters:
+        for v in voters:
+            if not isinstance(v, dict):
+                continue
+            # Prefer verified domain, fall back to anything we have.
+            dom = v.get("domain") or v.get("domain_legacy") or ""
+            mk = v.get("master_key") or ""
+            voter_list.append({
+                "domain": dom,
+                "master_key": mk,
+                # Shortened master_key prefix for display when domain is empty.
+                "label": dom or (mk[:10] + "…" if mk else "unknown validator"),
+            })
+    # Sort by domain so the UI displays a stable alphabetical list.
+    voter_list.sort(key=lambda v: (v.get("domain") or "zz" + v.get("master_key", "")).lower())
+    return {
+        "count": count,
+        "threshold": threshold,
+        "validations": validations,
+        "needed": needed,
+        "not_voted_est": max(0, validations - count),
+        "voters_yes": voter_list,
+    }
 
 
 def _parse_iso_date(s: str) -> date:
@@ -491,10 +564,11 @@ def refresh_all() -> dict[str, str]:
         for row in rows:
             conn.execute(
                 """INSERT INTO xrpl_metrics
-                   (metric_key, value_text, value_numeric, sub_text, source, as_of_date, fetched_at)
-                   VALUES (?, ?, ?, ?, ?, ?, CURRENT_TIMESTAMP)""",
+                   (metric_key, value_text, value_numeric, sub_text, source,
+                    as_of_date, fetched_at, extra_json)
+                   VALUES (?, ?, ?, ?, ?, ?, CURRENT_TIMESTAMP, ?)""",
                 [row.metric_key, row.value_text, row.value_numeric,
-                 row.sub_text, row.source, row.as_of_date],
+                 row.sub_text, row.source, row.as_of_date, row.extra_json],
             )
             outcomes[row.metric_key] = "ok"
 

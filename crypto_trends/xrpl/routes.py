@@ -27,6 +27,9 @@ class MetricOut(BaseModel):
     source: Optional[str] = None
     as_of_date: Optional[date] = None
     fetched_at: datetime
+    # Parsed JSON payload (not a string) — currently carries amendment
+    # voter lists {count, threshold, voters_yes: [{domain, master_key}]}
+    extra: Optional[dict] = None
 
 
 class MetricsResponse(BaseModel):
@@ -48,7 +51,7 @@ def get_latest_metrics() -> MetricsResponse:
         with connect(read_only=True) as conn:
             rows = conn.execute(
                 """SELECT metric_key, value_text, value_numeric, sub_text,
-                          source, as_of_date, fetched_at
+                          source, as_of_date, fetched_at, extra_json
                    FROM (
                      SELECT *,
                        ROW_NUMBER() OVER (PARTITION BY metric_key
@@ -62,9 +65,16 @@ def get_latest_metrics() -> MetricsResponse:
         log.warning("xrpl.get_latest_metrics: query failed: %s", e)
         return MetricsResponse(metrics={}, last_refresh=None)
 
+    import json as _json
     metrics: dict[str, MetricOut] = {}
     latest_fetched: Optional[datetime] = None
-    for key, vt, vn, st, src, as_of, fetched in rows:
+    for key, vt, vn, st, src, as_of, fetched, extra_json in rows:
+        extra_parsed: Optional[dict] = None
+        if extra_json:
+            try:
+                extra_parsed = _json.loads(extra_json)
+            except Exception:
+                extra_parsed = None
         metrics[key] = MetricOut(
             metric_key=key,
             value_text=vt,
@@ -73,6 +83,7 @@ def get_latest_metrics() -> MetricsResponse:
             source=src,
             as_of_date=as_of,
             fetched_at=fetched,
+            extra=extra_parsed,
         )
         if latest_fetched is None or fetched > latest_fetched:
             latest_fetched = fetched

@@ -21,6 +21,15 @@ type ApiMetric = {
   source: string | null;
   as_of_date: string | null;
   fetched_at: string;
+  // For amendment rows: live voter tally + per-validator domain list.
+  extra?: {
+    count: number;
+    threshold: number;
+    validations: number;
+    needed: number;
+    not_voted_est: number;
+    voters_yes: Array<{ domain: string; master_key: string; label: string }>;
+  } | null;
 };
 
 type MetricsPayload = {
@@ -400,7 +409,7 @@ function Metric({
       <p className="text-[10px] uppercase tracking-widest text-emerald-400 mb-1">
         {label}
       </p>
-      <p className="text-2xl md:text-3xl font-semibold text-emerald-100 tabular-nums">
+      <p className="text-xl md:text-3xl font-semibold text-emerald-100 tabular-nums break-words">
         {value}
       </p>
       {sub && (
@@ -408,6 +417,62 @@ function Metric({
       )}
       <p className="text-[10px] text-zinc-500 mt-2 italic">src: {source}</p>
     </div>
+  );
+}
+
+function VoterPanel({ voters }: { voters: NonNullable<ApiMetric["extra"]> }) {
+  const { count, threshold, validations, needed, voters_yes } = voters;
+  const pct = threshold > 0 ? Math.min(100, Math.round((count / threshold) * 100)) : 0;
+  const passed = needed === 0;
+  return (
+    <details className="mt-3 group">
+      <summary className="cursor-pointer text-[11px] text-emerald-300 hover:text-emerald-200 select-none flex items-center gap-1.5">
+        <span className="inline-block transition-transform group-open:rotate-90">▸</span>
+        <span>Who voted (live from XRPScan) — {voters_yes.length} YES</span>
+      </summary>
+      <div className="mt-2 rounded-md border border-zinc-800 bg-zinc-950/60 p-3">
+        {/* Progress bar */}
+        <div className="flex items-baseline justify-between mb-1">
+          <p className="text-[10px] uppercase tracking-wider text-zinc-500">
+            {passed ? "Threshold met" : `${needed} more to reach threshold`}
+          </p>
+          <p className="text-[11px] text-emerald-300 tabular-nums">
+            {count} / {threshold} of {validations}
+          </p>
+        </div>
+        <div className="h-1.5 rounded bg-zinc-800 overflow-hidden mb-3">
+          <div
+            className={`h-full ${passed ? "bg-emerald-400" : "bg-amber-400"}`}
+            style={{ width: `${pct}%` }}
+          />
+        </div>
+        {/* Voter chip grid */}
+        <p className="text-[10px] uppercase tracking-wider text-emerald-400 mb-1.5">
+          Voted YES
+        </p>
+        <div className="flex flex-wrap gap-1 mb-2">
+          {voters_yes.map((v) => (
+            <a
+              key={v.master_key || v.label}
+              href={v.master_key ? `https://xrpscan.com/validator/${v.master_key}` : undefined}
+              target="_blank"
+              rel="noopener noreferrer"
+              title={v.master_key || v.label}
+              className="text-[10px] font-mono bg-emerald-500/10 border border-emerald-500/30 text-emerald-200 px-1.5 py-0.5 rounded hover:bg-emerald-500/20 truncate max-w-[14rem]"
+            >
+              {v.label}
+            </a>
+          ))}
+        </div>
+        {!passed && (
+          <p className="text-[10px] text-zinc-500 leading-snug">
+            ~{validations - count} validator{validations - count === 1 ? "" : "s"} on
+            the Default UNL have not yet voted YES. Non-voting ≠ opposed — they may
+            not have upgraded to the version that supports this amendment yet.
+          </p>
+        )}
+      </div>
+    </details>
   );
 }
 
@@ -432,7 +497,7 @@ function overlayMetric<T extends { apiKey?: string; value: string; sub?: string;
 function overlayProtocol<T extends { apiKey?: string; status: string; detail: string }>(
   base: T,
   api: Record<string, ApiMetric>,
-): T {
+): T & { voters?: ApiMetric["extra"] } {
   if (!base.apiKey) return base;
   const live = api[base.apiKey];
   if (!live) return base;
@@ -440,6 +505,7 @@ function overlayProtocol<T extends { apiKey?: string; status: string; detail: st
     ...base,
     status: live.value_text || base.status,
     detail: live.sub_text ?? base.detail,
+    voters: live.extra ?? undefined,
   };
 }
 
@@ -463,28 +529,28 @@ export default async function XrplTrackerPage() {
   return (
     <main className="min-h-screen bg-zinc-950 text-zinc-100">
       {/* Hero */}
-      <section className="max-w-5xl mx-auto px-6 pt-16 pb-10">
+      <section className="max-w-5xl mx-auto px-4 md:px-6 pt-10 md:pt-16 pb-8 md:pb-10">
         <p className="text-xs uppercase tracking-widest text-emerald-400 mb-3">
           XRPL Adoption Tracker · The honest snapshot
         </p>
-        <h1 className="text-3xl md:text-5xl font-semibold tracking-tight mb-4">
+        <h1 className="text-2xl sm:text-3xl md:text-5xl font-semibold tracking-tight mb-4 leading-tight">
           Where XRPL actually is — and what has to happen next
         </h1>
-        <p className="text-lg md:text-xl text-zinc-300 leading-relaxed mb-6 max-w-3xl">
+        <p className="text-base md:text-xl text-zinc-300 leading-relaxed mb-6 max-w-3xl">
           Objective adoption data for the XRP Ledger. No opinion-based scoring.
           No sentiment inflation. Every number is sourced. Updated regularly
           with hand-curated institutional integrations and pipeline items.
         </p>
-        <div className="flex flex-col sm:flex-row gap-3">
+        <div className="flex flex-col sm:flex-row gap-2 sm:gap-3">
           <a
             href="#now"
-            className="inline-flex items-center justify-center px-5 py-2.5 rounded-md bg-emerald-500/20 border border-emerald-500/40 text-emerald-100 hover:bg-emerald-500/30 text-sm font-medium"
+            className="inline-flex items-center justify-center px-4 py-3 rounded-md bg-emerald-500/20 border border-emerald-500/40 text-emerald-100 hover:bg-emerald-500/30 text-sm font-medium min-h-[44px]"
           >
             Current snapshot ↓
           </a>
           <a
             href="#gap"
-            className="inline-flex items-center justify-center px-5 py-2.5 rounded-md bg-zinc-800 border border-zinc-700 text-zinc-100 hover:bg-zinc-700 text-sm font-medium"
+            className="inline-flex items-center justify-center px-4 py-3 rounded-md bg-zinc-800 border border-zinc-700 text-zinc-100 hover:bg-zinc-700 text-sm font-medium min-h-[44px] text-center"
           >
             What it takes to reach $20 / $50 / $100 XRP
           </a>
@@ -492,7 +558,7 @@ export default async function XrplTrackerPage() {
       </section>
 
       {/* NOW — live snapshot */}
-      <section id="now" className="max-w-5xl mx-auto px-6 pb-10">
+      <section id="now" className="max-w-5xl mx-auto px-4 md:px-6 pb-10">
         <div className="flex items-baseline justify-between mb-4">
           <h2 className="text-2xl font-semibold tracking-tight">
             NOW — Current adoption snapshot
@@ -509,7 +575,7 @@ export default async function XrplTrackerPage() {
       </section>
 
       {/* Year-over-year */}
-      <section className="max-w-5xl mx-auto px-6 pb-10">
+      <section className="max-w-5xl mx-auto px-4 md:px-6 pb-10">
         <h2 className="text-2xl font-semibold tracking-tight mb-4">
           Year-over-year — Nov 2025 → Nov 2026
         </h2>
@@ -540,7 +606,7 @@ export default async function XrplTrackerPage() {
       </section>
 
       {/* Protocol status */}
-      <section className="max-w-5xl mx-auto px-6 pb-10">
+      <section className="max-w-5xl mx-auto px-4 md:px-6 pb-10">
         <h2 className="text-2xl font-semibold tracking-tight mb-1">
           Protocol status — amendments + roadmap
         </h2>
@@ -555,17 +621,20 @@ export default async function XrplTrackerPage() {
               className="rounded-lg border border-zinc-800 bg-zinc-900/40 p-4"
             >
               <p className="text-sm font-semibold text-zinc-100">{p.item}</p>
-              <p className="text-xs text-emerald-300 mt-1">{p.status}</p>
+              <p className="text-xs text-emerald-300 mt-1 break-words">{p.status}</p>
               <p className="text-[12px] text-zinc-400 mt-2 leading-snug">
                 {p.detail}
               </p>
+              {p.voters && (
+                <VoterPanel voters={p.voters} />
+              )}
             </div>
           ))}
         </div>
       </section>
 
       {/* Explore on-chain */}
-      <section className="max-w-5xl mx-auto px-6 pb-10">
+      <section className="max-w-5xl mx-auto px-4 md:px-6 pb-10">
         <h2 className="text-2xl font-semibold tracking-tight mb-1">
           Explore on-chain
         </h2>
@@ -638,7 +707,7 @@ export default async function XrplTrackerPage() {
       </section>
 
       {/* Pipeline */}
-      <section className="max-w-5xl mx-auto px-6 pb-10">
+      <section className="max-w-5xl mx-auto px-4 md:px-6 pb-10">
         <h2 className="text-2xl font-semibold tracking-tight mb-1">
           PIPELINE — announced but not fully live
         </h2>
@@ -692,7 +761,7 @@ export default async function XrplTrackerPage() {
       </section>
 
       {/* TO-GET-THERE — gap analysis */}
-      <section id="gap" className="max-w-5xl mx-auto px-6 pb-10">
+      <section id="gap" className="max-w-5xl mx-auto px-4 md:px-6 pb-10">
         <h2 className="text-2xl font-semibold tracking-tight mb-1">
           TO-GET-THERE — what has to happen for each XRP price target
         </h2>
@@ -705,11 +774,11 @@ export default async function XrplTrackerPage() {
               key={t.price}
               className={"rounded-lg border p-5 " + t.statusColor}
             >
-              <div className="flex items-baseline justify-between mb-3">
+              <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2 mb-3">
                 <h3 className="text-xl font-semibold tracking-tight">
                   {t.price}
                 </h3>
-                <div className="text-right">
+                <div className="sm:text-right">
                   <p className="text-[11px] uppercase tracking-wider opacity-70">
                     Market cap
                   </p>
@@ -736,7 +805,7 @@ export default async function XrplTrackerPage() {
       </section>
 
       {/* Email capture */}
-      <section className="max-w-3xl mx-auto px-6 pb-10">
+      <section className="max-w-3xl mx-auto px-4 md:px-6 pb-10">
         <div className="rounded-lg border border-emerald-500/30 bg-emerald-500/5 p-6 text-center">
           <h2 className="text-xl font-semibold tracking-tight mb-2">
             Get the weekly XRPL adoption update
@@ -760,7 +829,7 @@ export default async function XrplTrackerPage() {
       </section>
 
       {/* Methodology + sources */}
-      <section className="max-w-5xl mx-auto px-6 pb-16 text-[12px] text-zinc-500">
+      <section className="max-w-5xl mx-auto px-4 md:px-6 pb-16 text-[12px] text-zinc-500">
         <h3 className="text-sm uppercase tracking-wider text-zinc-400 mb-3">
           Methodology + sources
         </h3>

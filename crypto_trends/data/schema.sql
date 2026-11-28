@@ -144,7 +144,12 @@ CREATE TABLE IF NOT EXISTS xrpl_metrics (
     source          VARCHAR,            -- cite-able source string shown in UI
     as_of_date      DATE,               -- the date the underlying measurement applies to
     fetched_at      TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    extra_json      VARCHAR,            -- optional JSON blob for structured payloads (e.g. amendment voter lists)
     PRIMARY KEY (metric_key, fetched_at)
 );
+-- init_db() is idempotent; ALTER brings old tables up to date on deploys.
+-- Any ALTER that fails (column already exists) is a no-op we can swallow.
+-- DuckDB: ALTER TABLE ... ADD COLUMN IF NOT EXISTS works since 0.10.
+ALTER TABLE xrpl_metrics ADD COLUMN IF NOT EXISTS extra_json VARCHAR;
 CREATE INDEX IF NOT EXISTS idx_xrpl_metrics_key_time
     ON xrpl_metrics(metric_key, fetched_at DESC);
