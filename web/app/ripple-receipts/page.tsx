@@ -165,6 +165,15 @@ const CONFIRMED_ODL: Row[] = [
       href: "https://ripple.com/ripplenet/",
     },
   },
+  {
+    title: "JPMorgan separate XRPL cross-border pilot",
+    detail:
+      "JPMorgan has independently piloted cross-border clearing on XRPL — separate from its participation in BIS Project Agorá (which runs on Paladin/Besu, an EVM stack). The two JPM activities are distinct and should not be conflated. This is a real XRPL institutional touchpoint that stands on its own merits, not Agorá-adjacent.",
+    source: {
+      title: "JPMorgan / XRPL coverage",
+      href: "https://www.ledgerinsights.com/",
+    },
+  },
 ];
 
 const CONFIRMED_CB_PILOTS: Row[] = [
@@ -308,13 +317,13 @@ const MYTHS: MythRow[] = [
     },
   },
   {
-    myth: "\"Ripple is in BIS Project Agorá\"",
-    fact: "FALSE.",
+    myth: "\"Ripple is in BIS Project Agorá (via R3 Corda or directly)\"",
+    fact: "FALSE — and now with specifics.",
     evidence:
-      "BIS Project Agorá's 40+ private-sector participants are JPMorgan, Deutsche Bank, BBVA, Visa, Mastercard, Standard Chartered, HSBC, Citi, Barclays, and others. Ripple is NOT among them. Agorá uses tokenized bank deposits, not XRP. Claims of 'indirect participation via SMBC/MUFG/Mizuho' are social-media sourced and not supported by BIS documentation.",
+      "The BIS May 2026 consolidated final report names the Agorá tech stack explicitly: Paladin (modular privacy framework for EVM-compatible ledgers) + Noto (token-level privacy) + Pente (workflow privacy) + Hyperledger Besu nodes. That's the Ethereum family — architecturally incompatible with both XRPL and R3 Corda. Agorá's 40+ private-sector participants per the IIF are JPMorgan, Citi, BNY, Wells Fargo, HSBC, Barclays, BNP Paribas, Santander, BBVA, Deutsche Bank, Euroclear, Mastercard, MUFG, Visa, Standard Chartered, and others. Neither Ripple nor R3 is on the list. The R3 submission on bis.org is R3's own paper about Corda in CBDC pilots generally — not Agorá. The 'XRP via JPM' story originates from JPMorgan running a separate XRPL cross-border pilot alongside being in Agorá — two different JPM activities, not one.",
     source: {
-      title: "BIS Project Agorá official page",
-      href: "https://www.bis.org/about/bisih/topics/fmis/agora.htm",
+      title: "BIS Project Agorá Consolidated Final Report (May 2026, PDF)",
+      href: "https://www.bis.org/publ/othp110.pdf",
     },
   },
   {
