@@ -174,6 +174,58 @@ const CONFIRMED_ODL: Row[] = [
       href: "https://www.ledgerinsights.com/",
     },
   },
+  {
+    title: "Ripple Treasury — SWIFT Certified Partner Program",
+    detail:
+      "Ripple Treasury joined the SWIFT Certified Partner Program in April 2026. This is a connectivity-tier membership, NOT an infrastructure integration — Ripple's software can connect to SWIFT-network participants. Important distinction: this is NOT 'SWIFT partnered with Ripple to use XRP for settlement.' Still a legitimate real touchpoint.",
+    date: "April 2026",
+    source: {
+      title: "SWIFT becomes strategic partner in Ripple Treasury ecosystem",
+      href: "https://cryptorank.io/news/feed/399fe-swift-becomes-strategic-partner-in-ripple-treasury-ecosystem",
+    },
+  },
+  {
+    title: "Thunes integration — 11,000+ SWIFT banks with optional ODL access",
+    detail:
+      "Thunes partnership gives 11,000+ SWIFT-connected banks OPTIONAL access to Ripple's On-Demand Liquidity (which uses XRP as bridge asset). Participation is not mandated. Of ~30 SWIFT-connected banks with Ripple ties, approximately 40% (~12 banks) actually use ODL — the rest use the messaging only.",
+    date: "Ongoing",
+    source: {
+      title: "SWIFT retail framework names 30 Ripple-connected banks",
+      href: "https://247wallst.com/investing/2026/04/01/xrp-news-swift-names-30-ripple-connected-banks-in-its-new-payment-framework/",
+    },
+  },
+];
+
+const CONFIRMED_ISO20022: Row[] = [
+  {
+    title: "Ripple joined the ISO 20022 Standards Body (May 2020)",
+    detail:
+      "Ripple joined the ISO 20022 Standards Body in May 2020 as the FIRST DLT-focused member. This is a legitimate, significant touchpoint — Ripple participates in defining the messaging standards used by global cross-border payments.",
+    date: "May 2020",
+    source: {
+      title: "American Banker — Ripple joins ISO 20022 standards body",
+      href: "https://www.americanbanker.com/payments/news/ripple-gets-a-role-in-iso-20022-standard-migration",
+    },
+  },
+  {
+    title: "Ripple's software processes ISO 20022 messages",
+    detail:
+      "RippleNet / ODL software can originate and receive ISO 20022 messages. Banks using RippleNet can send ISO 20022 instructions that get orchestrated through Ripple infrastructure and potentially settled on XRPL. This is technically documented and real.",
+    source: {
+      title: "Ripple ISO 20022 technical documentation",
+      href: "https://ripple.com/insights/",
+    },
+  },
+  {
+    title: "SWIFT ISO 20022 cross-border migration COMPLETED Nov 22, 2025",
+    detail:
+      "SWIFT completed its ISO 20022 cross-border payments migration November 22, 2025. Coexistence with legacy MT format ended that day. 97%+ of SWIFT messages are now ISO 20022. Context matters: this is a MESSAGING FORMAT migration only — it does NOT create a native XRP or any crypto settlement role. The 'SWIFT → ISO 20022 → XRP wins' narrative is a community category error (see Myth section).",
+    date: "November 22, 2025",
+    source: {
+      title: "SWIFT press release — ISO 20022 completion",
+      href: "https://www.swift.com/about-us/media-centre/press-releases/global-financial-community-completes-switch-iso-20022-paving-way-new-levels-cross-border-payment-speed-and-innovation-around-world",
+    },
+  },
 ];
 
 const CONFIRMED_BIS: Row[] = [
@@ -288,6 +340,82 @@ const CONFIRMED_CB_PILOTS: Row[] = [
   },
 ];
 
+const CONFIRMED_LAWSUIT: Row[] = [
+  {
+    title: "Judge Torres summary judgment — XRP itself is not a security",
+    detail:
+      "July 13, 2023 SDNY ruling. 'Programmatic sales' (algorithmic exchange trading, <1% of global XRP volume) were NOT securities — buyers couldn't trace payments to Ripple. 'Institutional sales' ($728M to sophisticated investors) WERE unregistered securities offerings. Core holding: XRP itself is not a security; classification depends on HOW and TO WHOM it was sold.",
+    date: "July 13, 2023",
+    source: {
+      title: "SEC v. Ripple — SDNY summary judgment",
+      href: "https://www.sec.gov/enforcement-litigation/litigation-releases/lr-26369",
+    },
+  },
+  {
+    title: "Final judgment — $125M penalty + permanent institutional-sales injunction",
+    detail:
+      "August 7, 2024 final judgment: $125,035,150 civil penalty against Ripple Labs (SEC originally sought $2B), plus a PERMANENT INJUNCTION restricting future unregistered institutional XRP sales. Court rejected SEC's requests for disgorgement and prejudgment interest. Cases against Garlinghouse and Larsen (individuals) were dropped. Ripple deposited $125M into escrow.",
+    date: "August 7, 2024",
+    source: {
+      title: "Ripple ordered to pay $125M under final SEC judgment",
+      href: "https://coinburn.com/news/ripple-sec-final-judgment-125-million-penalty",
+    },
+  },
+  {
+    title: "Appeals dismissed — case closed, penalty + injunction INTACT",
+    detail:
+      "August 2025: Both parties filed Joint Stipulation of Dismissal at Second Circuit. ~Aug 22, 2025: court approved dismissal. CRITICAL: the $125M penalty and institutional-sales injunction REMAIN IN EFFECT — not vacated by dismissal. Earlier attempt to reduce penalty and lift injunction was DENIED by Judge Torres (no 'exceptional circumstances'). Escrow split: $50M to SEC, $75M returned to Ripple. Because appeals were dropped, Torres's ruling never got Second Circuit review — intact but NOT binding precedent.",
+    date: "August 2025",
+    source: {
+      title: "Court Officially Ends Ripple Vs SEC Case",
+      href: "https://thecryptobasic.com/2025/08/23/court-officially-ends-ripple-vs-sec-case-by-dismissing-parties-appeals/",
+    },
+  },
+  {
+    title: "SEC + CFTC joint interpretation — XRP classified as 'digital commodity'",
+    detail:
+      "March 17, 2026: SEC Chair Paul Atkins and CFTC Chair Michael Selig issued a joint interpretation classifying XRP as a 'digital commodity' (part of an 18-asset list including BTC/ETH/SOL). Important caveat: this is AGENCY INTERPRETATION, not statute — reversible by a future administration. The CLARITY Act would move this to federal statute but FAILED Senate cloture 49-50 on September 15, 2026. No new SEC enforcement actions against Ripple in 2025 or 2026.",
+    date: "March 17, 2026",
+    source: {
+      title: "SEC classifies XRP as digital commodity (agency interpretation)",
+      href: "https://kucoin.com/news/flash/sec-classifies-xrp-as-digital-commodity-but-securities-laws-may-still-apply",
+    },
+  },
+];
+
+const CONFIRMED_POLICY: Row[] = [
+  {
+    title: "Executive Order 14233 (March 6, 2025) — what the actual text says",
+    detail:
+      "EO established a Strategic Bitcoin Reserve (BTC ONLY) funded by forfeited bitcoin, 'shall not be sold.' Separately established a US Digital Asset Stockpile for all non-BTC digital assets owned by Treasury that were forfeited in criminal/civil proceedings. CRUCIAL: the EO does NOT name XRP, SOL, ADA, or ETH anywhere in its text. Government CANNOT actively purchase non-BTC assets under this EO — Stockpile holdings are limited to what was already forfeited.",
+    date: "March 6, 2025",
+    source: {
+      title: "EO 14233 — whitehouse.gov",
+      href: "https://www.whitehouse.gov/presidential-actions/2025/03/establishment-of-the-strategic-bitcoin-reserve-and-united-states-digital-asset-stockpile/",
+    },
+  },
+  {
+    title: "Trump March 2 Truth Social post — walked back 4 days later",
+    detail:
+      "March 2, 2025: Trump's first Truth Social post named SOL, XRP, ADA as part of a 'Crypto Strategic Reserve' and directed the Presidential Working Group on Crypto to 'move forward.' A second post ~1 hour later added BTC and ETH. Market reaction: XRP +32-40%, SOL +23-70%, ADA +60%+. But 4 days later, the FORMAL EO 14233 DOWNGRADED SOL/XRP/ADA from 'reserve' to the forfeiture-only Stockpile — and never named them in the EO text. Politico reported May 2025 that a lobbying firm previously working for Ripple helped craft Trump's original crypto reserve message.",
+    date: "March 2, 2025",
+    source: {
+      title: "CNBC — Trump strategic crypto reserve announcement",
+      href: "https://www.cnbc.com/2025/03/02/trump-announces-strategic-crypto-reserve-including-bitcoin-solana-xrp-and-more.html",
+    },
+  },
+  {
+    title: "Ripple political spending — Fairshake PAC",
+    detail:
+      "Ripple gave ~$45-50M total to Fairshake PAC across 2023-2024, with a third $25M tranche after the 2024 election. One of the top 2-3 corporate crypto donors (alongside Coinbase $25M, a16z $25M). Fairshake war chest exceeded $200M. This is real, documented political capital — relevant context for interpreting Trump admin crypto policy.",
+    date: "2023-2024",
+    source: {
+      title: "Public Citizen — Big Crypto, Big Spending",
+      href: "https://www.citizen.org/article/big-crypto-big-spending-2024/",
+    },
+  },
+];
+
 type ExaggeratedRow = {
   claim: string;
   reality: string;
@@ -347,6 +475,42 @@ const EXAGGERATED: ExaggeratedRow[] = [
     source: {
       title: "Ripple RippleNet",
       href: "https://ripple.com/ripplenet/",
+    },
+  },
+  {
+    claim: "\"XRP is ISO 20022 compliant\"",
+    reality:
+      "ISO does not certify tokens — ISO has explicitly stated cryptocurrencies are not inherently compliant and publishes no approved coin list. Only messaging infrastructure (APIs, gateways, data models) can be ISO 20022 compliant. What's ACTUALLY true: Ripple is a member of the ISO 20022 Standards Body (first DLT-focused, May 2020) and Ripple's software can process ISO 20022 messages. Both real wins. But the compressed 'XRP is ISO 20022 compliant' statement is a category error ISO itself contradicts.",
+    source: {
+      title: "ISO 20022 official site",
+      href: "https://www.iso20022.org/",
+    },
+  },
+  {
+    claim: "\"SWIFT partnered with Ripple\"",
+    reality:
+      "What's actually true: Ripple Treasury joined the SWIFT Certified Partner Program in April 2026. This is a connectivity-tier membership — Ripple software can interoperate with SWIFT participants. It is NOT an infrastructure integration or a commitment by SWIFT to use XRP for settlement. The 'partnership' framing overstates it; 'connectivity-tier membership' is honest.",
+    source: {
+      title: "Ripple Treasury SWIFT Certified Partner",
+      href: "https://cryptorank.io/news/feed/399fe-swift-becomes-strategic-partner-in-ripple-treasury-ecosystem",
+    },
+  },
+  {
+    claim: "\"Ripple won the SEC lawsuit / XRP was declared not a security\"",
+    reality:
+      "Partially true + heavily overstated. What's true: Judge Torres ruled XRP ITSELF is not a security and that programmatic exchange sales were not securities. What's overstated: Ripple LOST on institutional sales ($728M were unregistered securities offerings), paid a $125M civil penalty, and remains under a PERMANENT INJUNCTION against unregistered institutional XRP sales. Appeals were dropped August 2025, so the penalty and injunction are permanently in effect — but the underlying Torres ruling never got Second Circuit review and is NOT binding precedent.",
+    source: {
+      title: "SEC v. Ripple — final judgment analysis",
+      href: "https://www.bclplaw.com/en-US/events-insights-news/sec-v-ripple-labs-a-critical-industry-win.html",
+    },
+  },
+  {
+    claim: "\"XRP is classified as a commodity by the US government\"",
+    reality:
+      "True at the AGENCY level, not at the STATUTE level. SEC Chair Atkins + CFTC Chair Selig issued a joint interpretation March 17, 2026 classifying XRP among 18 digital commodities. This is a joint agency interpretation that a future administration can reverse. The CLARITY Act would have moved this to federal statute; the House passed it July 2025, but the Senate FAILED cloture 49-50 on September 15, 2026. The commodity classification is real but politically contingent.",
+    source: {
+      title: "CLARITY Act status — TokenPost (Nov 2026)",
+      href: "https://www.tokenpost.com/news/regulation/62689",
     },
   },
 ];
@@ -427,6 +591,76 @@ const MYTHS: MythRow[] = [
     source: {
       title: "Fed Gov Schmid on instant payments vs. digital assets",
       href: "https://cryptobriefing.com/fed-schmid-instant-payments-digital-assets/",
+    },
+  },
+  {
+    myth: "\"SWIFT ISO 20022 migration means XRP wins\"",
+    fact: "FALSE — category error.",
+    evidence:
+      "SWIFT's ISO 20022 cross-border migration completed November 22, 2025 is a MESSAGING FORMAT migration only. It creates no native settlement role for XRP or any crypto. SWIFT's own CBPR+ specs cover no crypto-asset settlement path. Any XRP role in a bank's workflow is a separate bank-level implementation using RippleNet, independent of the SWIFT ISO 20022 mandate. The 'XRP wins because of SWIFT migration' narrative is community inference, not technical requirement.",
+    source: {
+      title: "SWIFT ISO 20022 migration — messaging format only",
+      href: "https://www.swift.com/sites/default/files/files/iso20022-adoption-10-days-to-go-nov-2025-final.pdf",
+    },
+  },
+  {
+    myth: "\"SWIFT is using Ripple in production for cross-border payments\"",
+    fact: "FALSE.",
+    evidence:
+      "SWIFT does NOT use Ripple for any production settlement. SWIFT GPI runs on SWIFT's own messaging infrastructure. Critical: SWIFT's own 2026 DLT/tokenization strategy is Chainlink CCIP + Hyperledger Besu (announced Sept 28, 2026), settling in tokenized bank deposits — SAME EVM family as BIS Agorá, NOT XRPL. SWIFT's CBDC Sandbox Phase 2 (March 2024) tested Hyperledger Fabric, Corda, and Besu — XRPL was NOT among the tested platforms. The strongest Ripple–SWIFT touchpoints are Ripple Treasury's connectivity-tier membership (April 2026) and Thunes routing ~12 of 11,000+ SWIFT banks to ODL. Real but minor — not a 'using Ripple in production.'",
+    source: {
+      title: "SWIFT blockchain shared ledger via Chainlink (Sept 28, 2026)",
+      href: "https://coinpaprika.com/news/wall-streets-tokenization-push-runs-chainlink",
+    },
+  },
+  {
+    myth: "\"The 'ISO 20022 coins' cluster (XRP, XLM, HBAR, XDC, QUANT, ALGO, IOTA) are formally designated by ISO\"",
+    fact: "FALSE.",
+    evidence:
+      "This cluster designation is community marketing originating in crypto media and exchange blogs — ISO itself has no 'approved coin list.' ISO does not certify tokens as compliant. Individual company memberships in ISO 20022 working groups exist (Ripple is a verified Standards Body member), but there is no ISO document listing these specific tokens as 'ISO 20022 coins.' The 'XDC is formally registered' claim is single-sourced and not backed by iso20022.org.",
+    source: {
+      title: "ISO 20022 official site — no coin list exists",
+      href: "https://www.iso20022.org/",
+    },
+  },
+  {
+    myth: "\"XRP is in the US Strategic Crypto Reserve\"",
+    fact: "FALSE / HIGHLY MISLEADING.",
+    evidence:
+      "Executive Order 14233 (March 6, 2025) established a BITCOIN-ONLY Strategic Reserve and a separate forfeited-asset Digital Asset Stockpile. The EO does NOT name XRP, SOL, ADA, or ETH anywhere in its text. Trump's March 2 Truth Social post naming XRP as part of a 'Reserve' was walked back to Stockpile status in the formal EO 4 days later. Government CANNOT actively buy non-BTC assets under this EO. No Treasury publication confirms current XRP holdings; secondary estimates put total non-BTC government crypto holdings at under $1M. Politico reported a Ripple-lobbying firm helped craft Trump's original post — the 'XRP in strategic reserve' narrative is partly the product of Ripple's own lobbying.",
+    source: {
+      title: "EO 14233 full text — federalregister.gov",
+      href: "https://www.federalregister.gov/documents/2025/03/11/2025-03992/establishment-of-the-strategic-bitcoin-reserve-and-united-states-digital-asset-stockpile",
+    },
+  },
+  {
+    myth: "\"The US government is actively buying XRP\"",
+    fact: "FALSE.",
+    evidence:
+      "EO 14233 does NOT authorize active purchases of non-BTC assets for the Digital Asset Stockpile. Only forfeited assets can be held. No Treasury publication confirms current XRP seizure holdings, and secondary analysis estimates total non-BTC government crypto at under $1M. The 'US is stacking XRP' narrative has no primary-source basis. Legislation to codify active non-BTC purchases has not passed.",
+    source: {
+      title: "Fact Sheet — Strategic Bitcoin Reserve + Digital Asset Stockpile",
+      href: "https://www.whitehouse.gov/fact-sheets/2025/03/fact-sheet-president-donald-j-trump-establishes-the-strategic-bitcoin-reserve-and-u-s-digital-asset-stockpile/",
+    },
+  },
+  {
+    myth: "\"RLUSD is backed by US Treasuries in a Fed partnership\"",
+    fact: "FALSE.",
+    evidence:
+      "RLUSD IS reserved against USD deposits and short-dated US government debt (standard for compliant stablecoins — USDC/USDT do the same). But there is no formal 'Fed partnership' or 'US Treasury backing arrangement' in any primary source. RLUSD holds Treasuries the way every bank-reserved stablecoin does, not under a special sovereign backstop. The phrase 'US-backed stablecoin' is marketing shorthand that implies far more than the facts support.",
+    source: {
+      title: "RLUSD reserves — standard stablecoin structure",
+      href: "https://ripple.com/stablecoin/",
+    },
+  },
+  {
+    myth: "\"CLARITY Act passed / XRP's commodity status is now federal law\"",
+    fact: "FALSE.",
+    evidence:
+      "CLARITY Act (Digital Asset Market CLARITY Act) passed the HOUSE in July 2025 but FAILED Senate cloture 49-50 on September 15, 2026. It is NOT law. The XRP 'digital commodity' classification exists only as a joint SEC/CFTC agency interpretation (March 17, 2026) — reversible by a future administration without legislation. Community claims of 'XRP is now officially classified as a commodity by Congress' are false.",
+    source: {
+      title: "CLARITY Act status — TokenPost Nov 2026",
+      href: "https://www.tokenpost.com/news/regulation/62689",
     },
   },
 ];
@@ -671,11 +905,36 @@ export default function RippleReceiptsPage() {
         </div>
       </section>
 
-      {/* Confirmed — BIS touchpoints */}
+      {/* Confirmed — ISO 20022 */}
       <section className="max-w-5xl mx-auto px-4 md:px-6 pb-10">
         <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 mb-1">
           <span className="text-[10px] uppercase tracking-widest text-emerald-400 font-semibold">
             Confirmed · Part 4
+          </span>
+          <h2 className="text-xl md:text-2xl font-semibold tracking-tight text-zinc-100">
+            ISO 20022 standards body + SWIFT touchpoints
+          </h2>
+        </div>
+        <p className="text-sm text-zinc-500 mb-4 max-w-2xl">
+          Verified ISO 20022 and SWIFT-adjacent facts. Caveat: ISO does NOT
+          certify tokens as compliant, and SWIFT&apos;s own 2026 DLT strategy
+          is Chainlink CCIP + Hyperledger Besu (settles in tokenized bank
+          deposits), not XRPL. The Ripple touchpoints below are real; the
+          &quot;XRP wins because of ISO 20022&quot; narrative is a category
+          error — see Myths.
+        </p>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+          {CONFIRMED_ISO20022.map((row) => (
+            <ConfirmedCard key={row.title} row={row} />
+          ))}
+        </div>
+      </section>
+
+      {/* Confirmed — BIS touchpoints */}
+      <section className="max-w-5xl mx-auto px-4 md:px-6 pb-10">
+        <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 mb-1">
+          <span className="text-[10px] uppercase tracking-widest text-emerald-400 font-semibold">
+            Confirmed · Part 5
           </span>
           <h2 className="text-xl md:text-2xl font-semibold tracking-tight text-zinc-100">
             BIS historical + research touchpoints
@@ -690,6 +949,51 @@ export default function RippleReceiptsPage() {
         </p>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
           {CONFIRMED_BIS.map((row) => (
+            <ConfirmedCard key={row.title} row={row} />
+          ))}
+        </div>
+      </section>
+
+      {/* Confirmed — SEC Lawsuit */}
+      <section className="max-w-5xl mx-auto px-4 md:px-6 pb-10">
+        <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 mb-1">
+          <span className="text-[10px] uppercase tracking-widest text-emerald-400 font-semibold">
+            Confirmed · Part 6
+          </span>
+          <h2 className="text-xl md:text-2xl font-semibold tracking-tight text-zinc-100">
+            SEC lawsuit — the actual record
+          </h2>
+        </div>
+        <p className="text-sm text-zinc-500 mb-4 max-w-2xl">
+          What the court actually ruled, what Ripple actually paid, and what
+          remains in effect. The &quot;Ripple won&quot; headline is a
+          half-truth; the full record is more nuanced — and more useful.
+        </p>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+          {CONFIRMED_LAWSUIT.map((row) => (
+            <ConfirmedCard key={row.title} row={row} />
+          ))}
+        </div>
+      </section>
+
+      {/* Confirmed — US Policy */}
+      <section className="max-w-5xl mx-auto px-4 md:px-6 pb-10">
+        <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 mb-1">
+          <span className="text-[10px] uppercase tracking-widest text-emerald-400 font-semibold">
+            Confirmed · Part 7
+          </span>
+          <h2 className="text-xl md:text-2xl font-semibold tracking-tight text-zinc-100">
+            US policy + political capital
+          </h2>
+        </div>
+        <p className="text-sm text-zinc-500 mb-4 max-w-2xl">
+          The actual text of Executive Order 14233, Trump&apos;s March 2 post
+          vs. the formal EO 4 days later, and Ripple&apos;s documented
+          political spending. Context matters: &quot;XRP in the strategic
+          reserve&quot; is a specific claim the EO text does not support.
+        </p>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+          {CONFIRMED_POLICY.map((row) => (
             <ConfirmedCard key={row.title} row={row} />
           ))}
         </div>
