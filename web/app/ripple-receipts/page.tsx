@@ -176,6 +176,69 @@ const CONFIRMED_ODL: Row[] = [
   },
 ];
 
+const CONFIRMED_BIS: Row[] = [
+  {
+    title: "BIS Working Paper 1374 — XRPL DevNet prototype",
+    detail:
+      "BIS researchers built an experimental official-data-verification prototype ON XRPL DevNet, anchoring SHA3-512 Merkle roots of SDMX datasets. 3-5s publish, 1-2s verify. Standard 'views of authors, not BIS' disclaimer — this is NOT a production system or XRPL endorsement. But it IS BIS authors actively choosing XRPL for a working-paper prototype, which is factually significant.",
+    date: "Sept 2, 2026",
+    source: {
+      title: "BIS Working Paper 1374 coverage (Yellow)",
+      href: "https://yellow.com/news/xrp-ledger-bis-data-test",
+    },
+  },
+  {
+    title: "BIS PIE Task Force membership (2023 → Sept 2026)",
+    detail:
+      "Ripple was a member of the BIS Payments Interoperability and Extension (PIE) task force from 2023, represented by Rene Huijsen (payments ops director). Ripple appeared on the July 8, 2024 roster. Ripple has since EXITED — confirmed by Ripple to Bitcoin.com News in Sept 2026: 'no partnerships or working groups with the BIS currently.' Real touchpoint, now historical.",
+    date: "2023 → exited Sept 2026",
+    source: {
+      title: "Ripple no longer member of BIS task force",
+      href: "https://www.metaversemediagroup.co.uk/2026/09/30/ripple-no-longer-member-of-bis-cross-border-payments-task-force/",
+    },
+  },
+  {
+    title: "BIS × Bank Indonesia G20 TechSprint 2022 — Ripple finalist",
+    detail:
+      "Ripple was 1 of 21 finalists (from ~100 applicants) in the CBDC challenge jointly run by BIS Innovation Hub and Bank Indonesia. Did NOT win (winners: Dragonfly Fintech, Bitt-IDEMIA, Partior). Factual recognition at the BIS Innovation Hub level.",
+    date: "July 2022",
+    source: {
+      title: "BIS press release — G20 TechSprint 2022 finalists",
+      href: "https://www.bis.org/press/p220712a.htm",
+    },
+  },
+  {
+    title: "Basel Committee comment letter (Sept 2021)",
+    detail:
+      "Ripple Labs submitted a public consultation response to Carolyn Rogers, BCBS Secretary General, on prudential treatment of crypto exposures. Hosted at bis.org/2026-07/ripple_labs.pdf. Argues XRP is independent of Ripple. Same category as R3's Corda submission — consultation input, not endorsement.",
+    date: "September 10, 2021",
+    source: {
+      title: "Ripple Labs BCBS comment letter (bis.org)",
+      href: "https://www.bis.org/2026-07/ripple_labs.pdf",
+    },
+  },
+  {
+    title: "BIS Working Papers citing Ripple/XRP by name",
+    detail:
+      "Multiple BIS working papers reference Ripple/XRP in research: WP 1104 (Crypto Multiplier — uses 2014 XRP price drop as example), WP 1112 (Trust bridges and money flows — lists XRP as private settlement asset example), WP 1178 (Finternet — references Interledger Protocol conceptually). Plus the BIS Quarterly Review Sept 2018 citing XRP in regulatory-reaction research, and the Basel III Monitoring Report (d541-crypto.pdf) classifying XRP ~2% of bank crypto exposures.",
+    date: "2018-2024",
+    source: {
+      title: "BIS Working Paper 1178 — Finternet",
+      href: "https://www.bis.org/publications/working-paper-1178-finternet-financial-system-future.pdf",
+    },
+  },
+  {
+    title: "BoE Fintech Accelerator speech (2017, hosted on bis.org)",
+    detail:
+      "Bank of England speech published on the BIS site explicitly names Ripple's DLT + Interledger Protocol as having linked two simulated RTGS systems for cross-border central-bank settlement testing. Historical but publicly documented BIS-hosted reference.",
+    date: "October 9, 2017",
+    source: {
+      title: "BoE Fintech Accelerator speech (bis.org)",
+      href: "https://www.bis.org/speeches/20171009-bank-englands-fintech-accelerator-what-have-we-done-and-what-have-we-learned.pdf",
+    },
+  },
+];
+
 const CONFIRMED_CB_PILOTS: Row[] = [
   {
     title: "Bhutan — Royal Monetary Authority Digital Ngultrum",
@@ -330,10 +393,20 @@ const MYTHS: MythRow[] = [
     myth: "\"Ripple is in BIS mBridge\"",
     fact: "FALSE.",
     evidence:
-      "Ripple has no role in mBridge. The BIS itself stepped back from mBridge in 2024. Saudi Arabia exited the project in September 2026. Current participants center on PBOC-led digital yuan infrastructure with Hong Kong, Thailand, UAE.",
+      "Ripple has no role in mBridge. mBridge runs on its own custom DLT built by the central bank participants (PBOC, HKMA, Bank of Thailand, Central Bank of UAE). The BIS itself stepped back from mBridge in 2024. Saudi Arabia joined but exited the project in September 2026. Current participants center on PBOC-led digital yuan infrastructure with HK, Thailand, UAE.",
     source: {
       title: "Cointelegraph — Saudi exits mBridge",
       href: "https://cointelegraph.com/news/saudi-arabia-exits-china-backed-mbridge-cbdc-project-ft",
+    },
+  },
+  {
+    myth: "\"Ripple is in BIS Project Mariana\"",
+    fact: "FALSE.",
+    evidence:
+      "Project Mariana (multi-CBDC with automated market makers, Eurosystem + MAS + SNB) runs on Ethereum + Curve Finance AMM contracts — NOT XRPL. Ripple's CBDC business development director publicly stated Ripple was 'exploring in parallel' but was not a Mariana participant. The project's final report (September 2023) does not mention XRPL.",
+    source: {
+      title: "Project Mariana does NOT use XRP (CryptoNews)",
+      href: "https://cryptonews.net/news/altcoins/21470957/",
     },
   },
   {
@@ -593,6 +666,30 @@ export default function RippleReceiptsPage() {
         </p>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
           {CONFIRMED_CB_PILOTS.map((row) => (
+            <ConfirmedCard key={row.title} row={row} />
+          ))}
+        </div>
+      </section>
+
+      {/* Confirmed — BIS touchpoints */}
+      <section className="max-w-5xl mx-auto px-4 md:px-6 pb-10">
+        <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 mb-1">
+          <span className="text-[10px] uppercase tracking-widest text-emerald-400 font-semibold">
+            Confirmed · Part 4
+          </span>
+          <h2 className="text-xl md:text-2xl font-semibold tracking-tight text-zinc-100">
+            BIS historical + research touchpoints
+          </h2>
+        </div>
+        <p className="text-sm text-zinc-500 mb-4 max-w-2xl">
+          Documented BIS–Ripple touchpoints from primary sources. Important
+          caveat: Ripple confirmed to Bitcoin.com News in September 2026 that
+          it has &quot;no partnerships or working groups with the BIS
+          currently.&quot; The touchpoints below are real and historically
+          significant — but none is a current operational partnership.
+        </p>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+          {CONFIRMED_BIS.map((row) => (
             <ConfirmedCard key={row.title} row={row} />
           ))}
         </div>
