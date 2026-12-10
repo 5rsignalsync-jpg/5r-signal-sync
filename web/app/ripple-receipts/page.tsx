@@ -392,13 +392,13 @@ const CONFIRMED_CORPORATE: Row[] = [
     },
   },
   {
-    title: "Bank of America — XRPL identity patent US 12,818,334 B1",
+    title: "BoA Global Payments Steering Group membership (2017) — RippleNet messaging",
     detail:
-      "December 1, 2026: USPTO granted Bank of America patent US 12,818,334 B1 (filed Dec 2, 2025). Independent claims 1, 10, 19 cite 'XRP Ledger'; claims 9, 18, 20 reference Ripple's consensus algorithm. What it actually covers: mixed-reality identity verification where a user presents an NFT recorded on XRPL as a secondary credential during bank authentication. The XRP token itself is never named. No BoA press release, no product launch, no Ripple partnership — this is defensive IP, not adoption.",
-    date: "December 1, 2026",
+      "The strongest VERIFIED Bank of America–Ripple touchpoint is BoA's 2017 membership in Ripple's Global Payments Steering Group (RippleNet messaging-tier governance body). Real but minor, and NOT an XRP settlement commitment. BoA has NEVER publicly stated it uses Ripple or XRP in production, pilot, or research. A December 2026 secondary-source claim about USPTO Patent US 12,818,334 B1 citing XRPL in identity-verification claims is reported by finance blogs (Finance Yahoo, BigGo) but was not independently verified against the USPTO primary record in our checks — see Exaggerated section.",
+    date: "2017",
     source: {
-      title: "USPTO Patent 12,818,334 B1 — Finance Yahoo coverage",
-      href: "https://finance.yahoo.com/markets/crypto/articles/wall-street-giant-just-wrote-050000216.html",
+      title: "Ripple Global Payments Steering Group coverage",
+      href: "https://ripple.com/insights/",
     },
   },
 ];
@@ -623,12 +623,12 @@ const EXAGGERATED: ExaggeratedRow[] = [
     },
   },
   {
-    claim: "\"Bank of America is using XRP / adopted XRP Ledger\"",
+    claim: "\"Bank of America patent US 12,818,334 B1 proves BoA uses XRPL\"",
     reality:
-      "What's actually true: BoA was granted USPTO Patent 12,818,334 B1 on Dec 1, 2026 that cites XRP Ledger and Ripple's consensus algorithm in its claims. The patent covers mixed-reality identity verification using an NFT recorded on XRPL as a secondary credential. The XRP token is never named. There is no BoA press release, no product launch, no deployment, and no partnership with Ripple. This is defensive IP, not adoption. 'BoA using XRPL' is overstated; 'BoA using XRP' is false.",
+      "Secondary-source reporting only. Finance Yahoo and BigGo Finance claim BoA Patent US 12,818,334 B1 (reported granted Dec 1, 2026) cites 'XRP Ledger' in independent claims 1, 10, 19 and Ripple's consensus algorithm in claims 9, 18, 20, allegedly covering NFT-on-XRPL as a secondary identity credential. Our primary-source check against USPTO could not independently verify this claim either way. Even if the claim is accurate: the XRP TOKEN is never named, there is no BoA press release, no product launch, and no partnership with Ripple. Even in its strongest form, this would be defensive IP — not adoption. Treat the patent claim as unverified secondary-source reporting until a USPTO primary-source read confirms it.",
     source: {
-      title: "BoA XRPL patent (US 12,818,334 B1) — primary coverage",
-      href: "https://finance.yahoo.com/markets/crypto/articles/wall-street-giant-just-wrote-050000216.html",
+      title: "USPTO patent search — ppubs.uspto.gov",
+      href: "https://ppubs.uspto.gov/",
     },
   },
   {
@@ -816,6 +816,16 @@ const MYTHS: MythRow[] = [
     source: {
       title: "NYSE & Securitize MOU — ir.theice.com (March 24, 2026)",
       href: "https://ir.theice.com/press/news-details/2026/New-York-Stock-Exchange-and-Securitize-Agree-to-Memorandum-of-Understanding-to-Support-Tokenized-Securities/default.aspx",
+    },
+  },
+  {
+    myth: "\"Bank of America patents US 2016/0260171 and US10789634 prove BoA uses Ripple\"",
+    fact: "FALSE — both are misattributed patents.",
+    evidence:
+      "The two most-shared 'proof' patents in community posts are not Bank of America patents at all. US 2016/0260171 is actually a DELL PRODUCTS LP patent (inventors Daniel A. Ford, Rajesh Narayanan), granted as US10592985B2 (March 17, 2020), titled 'Systems and methods for a commodity contracts market using a secure distributed transaction ledger.' 'Ripple' appears ONCE in the specification, in a generic list of example cryptocurrencies ('Bitcoin, Linkcoin, Ripple, Nxt, Ether') — illustrative, not load-bearing. Bank of America appears ONLY as a collateral/administrative agent on Dell's security-interest filings (standard corporate-debt paperwork), NOT as the assignee. Separately, US10789634 is an LG CNS Co., Ltd. (South Korea) patent titled 'Personalized recommendation method and system' — unrelated to payments, blockchain, or Ripple in any way. Community posts repeating these patent numbers as BoA–Ripple proof are circulating a misattribution.",
+    source: {
+      title: "US 2016/0260171 on Google Patents (actual assignee: Dell Products LP)",
+      href: "https://patents.google.com/patent/US20160260171A1/en",
     },
   },
   {
