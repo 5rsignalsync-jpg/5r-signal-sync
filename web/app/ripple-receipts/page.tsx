@@ -340,6 +340,115 @@ const CONFIRMED_CB_PILOTS: Row[] = [
   },
 ];
 
+const CONFIRMED_CORPORATE: Row[] = [
+  {
+    title: "BNY Mellon — Primary reserve custodian for RLUSD",
+    detail:
+      "July 2025: BNY Mellon selected as primary reserve custodian for Ripple's RLUSD stablecoin. BNY holds the USD + Treasury bills backing every RLUSD in circulation, plus provides transaction banking. Reserves are managed by Ripple; RLUSD is issued by Standard Custody & Trust (a Ripple subsidiary, NYDFS-chartered). RLUSD is one of three stablecoins BNY custodies — alongside Circle's USDC and Société Générale's CoinVertible.",
+    date: "July 2025",
+    source: {
+      title: "Ripple Selects BNY to Custody RLUSD Reserves — bny.com",
+      href: "https://www.bny.com/corporate/global/en/about-us/newsroom/press-release/ripple-selects-bny-to-custody-ripple-usd-reserves.html",
+    },
+  },
+  {
+    title: "BNY added XRP + RLUSD to Digital Asset Custody platform",
+    detail:
+      "October 27, 2026 (Ripple Swell NY): BNY expanded its Digital Asset Custody platform to include XRP and RLUSD. Forward-looking language on direct RLUSD minting/redemption for BNY clients (pending regulatory approval), tokenized trade finance on XRPL with C2FO, and on Dec 7 2026 BNY exec Carolyn Weinberg said BNY is working toward using XRPL for digital transfer agency services for money market funds. Note: BNY custodies XRP FOR clients; it holds none itself and has disclosed no XRP revenue or balance.",
+    date: "October 27, 2026",
+    source: {
+      title: "BNY–Ripple expanded custody collaboration — bny.com",
+      href: "https://www.bny.com/corporate/global/en/about-us/newsroom/press-release/ripple-expands-strategic-digital-assets-collaboration-with-bny-across-custody-and-tokenized-trade-finance.html",
+    },
+  },
+  {
+    title: "DXC Technology — XRPL integration into Hogan core banking",
+    detail:
+      "January 21, 2026: DXC Technology (NYSE: DXC) announced a partnership with Ripple to integrate XRPL into the Hogan core banking platform. Hogan powers banks managing approximately $5T in deposits and 300M accounts — significant distribution potential. Real NYSE-listed corporate deal, though distinct from 'NYSE partnered with Ripple' (see Myths).",
+    date: "January 21, 2026",
+    source: {
+      title: "DXC Partners with Ripple — DXC investor relations",
+      href: "https://investors.dxc.com/investor-news/news-details/2026/DXC-Partners-with-Ripple-to-Empower-Global-Banks-with-Scalable-Digital-Asset-Custody-and-Payments/default.aspx",
+    },
+  },
+  {
+    title: "Mastercard × RLUSD — operational blockchain settlement",
+    detail:
+      "Announced Swell 2025, operating in 2026: RLUSD handles blockchain settlement between Mastercard and WebBank (issuer of the Gemini Credit Card). This is a real, operational integration — but it is RLUSD on XRPL as the settlement asset, NOT the XRP token itself.",
+    date: "2026 (ongoing)",
+    source: {
+      title: "Ripple × Mastercard × WebBank RLUSD settlement",
+      href: "https://ripple.com/insights/",
+    },
+  },
+  {
+    title: "Robinhood × Ripple expansion — Treasury + RLUSD + Prime",
+    detail:
+      "October 27, 2026 (Swell NY): Robinhood adopts Ripple Treasury for its own global cash/liquidity operations (internal corporate use). RLUSD live on Robinhood Chain and Bitstamp now; retail app launch planned. Lending/trading/derivatives integration via Ripple Prime. Note: This deal is about RLUSD + Ripple Prime + Ripple Treasury — NOT XRP token demand (see Exaggerated).",
+    date: "October 27, 2026",
+    source: {
+      title: "Ripple–Robinhood expanded partnership — Cointelegraph",
+      href: "https://cointelegraph.com/news/ripple-robinhood-expand-partnership-rlusd-retail-institutional-markets",
+    },
+  },
+  {
+    title: "Bank of America — XRPL identity patent US 12,818,334 B1",
+    detail:
+      "December 1, 2026: USPTO granted Bank of America patent US 12,818,334 B1 (filed Dec 2, 2025). Independent claims 1, 10, 19 cite 'XRP Ledger'; claims 9, 18, 20 reference Ripple's consensus algorithm. What it actually covers: mixed-reality identity verification where a user presents an NFT recorded on XRPL as a secondary credential during bank authentication. The XRP token itself is never named. No BoA press release, no product launch, no Ripple partnership — this is defensive IP, not adoption.",
+    date: "December 1, 2026",
+    source: {
+      title: "USPTO Patent 12,818,334 B1 — Finance Yahoo coverage",
+      href: "https://finance.yahoo.com/markets/crypto/articles/wall-street-giant-just-wrote-050000216.html",
+    },
+  },
+];
+
+const CONFIRMED_ETFS: Row[] = [
+  {
+    title: "6 XRP spot ETFs live — ~$615M AUM, 1.16B XRP (Dec 2026)",
+    detail:
+      "Six US spot XRP ETFs launched between Sept-Dec 2025: REX-Osprey XRPR (Sept 18 2025, first), Canary XRPC (Nov 13 2025, Nasdaq), Bitwise XRP (Nov 20 2025, NYSE Arca, 0.34%), Franklin XRPZ (Nov 24 2025, NYSE Arca), Grayscale GXRP (Nov 24 2025, NYSE Arca, 0% promotional ≤$1B/3mo), 21Shares TOXR (Dec 2025). Combined ~$615.1M net assets, 1.16B XRP held. Reality check: net OUTFLOWS of 4.79M XRP on Dec 7 2026 — institutional interest is real but modest. For scale: spot BTC ETFs crossed $50B AUM in their first 12 months.",
+    date: "Sept 2025 – ongoing",
+    source: {
+      title: "First XRP Spot ETF — Canary Capital XRPC (Nasdaq)",
+      href: "https://www.coindesk.com/markets/2025/11/13/first-xrp-spot-etf-opens-for-trade-with-canary-capital-s-xrpc",
+    },
+  },
+  {
+    title: "ICE Futures — CoinDesk XRP Futures (CDX) listed",
+    detail:
+      "February 9, 2026: Intercontinental Exchange (ICE) Futures U.S. added CoinDesk XRP Futures (ticker: CDX) alongside existing BTC/ETH/SOL/BNB CoinDesk-reference-rate products. This is a product listing decision by a regulated US futures venue — meaningful institutional-grade access, though NOT a Ripple partnership (ICE lists these as reference-rate products).",
+    date: "February 9, 2026",
+    source: {
+      title: "ICE Futures U.S. Exchange Notice T36 — ice.com",
+      href: "https://www.ice.com/publicdocs/futures_us/exchange_notices/ICE_Futures_US_Exchange_Notice_T36_Jan92026_20260109.pdf",
+    },
+  },
+];
+
+const CONFIRMED_ACQUISITIONS: Row[] = [
+  {
+    title: "Hidden Road — $1.25B acquisition (now Ripple Prime)",
+    detail:
+      "October 2025: Ripple closed its $1.25B acquisition of Hidden Road, now rebranded as Ripple Prime — prime brokerage serving institutional clients. Garlinghouse stated revenue 'more than tripled' since the deal (company claim, not independently audited). At Feb 2026 Community Day, Garlinghouse confirmed 2026 is an integration year with M&A paused through mid-2026.",
+    date: "October 2025",
+    source: {
+      title: "Ripple Hidden Road acquisition coverage",
+      href: "https://finance.yahoo.com/news/ripple-acquisitions-slow-2026-ceo-165606153.html",
+    },
+  },
+  {
+    title: "Rail ($200M) + Palisade — stablecoin + custody stack",
+    detail:
+      "August 2025: Ripple acquired Rail for $200M (stablecoin payments infrastructure). November 2025: Ripple acquired Palisade (wallet-as-a-service for fintechs; price undisclosed). Earlier deals already in stack: Metaco (2023, $250M, institutional custody), Standard Custody & Trust (2024, NYDFS-chartered, now issues RLUSD).",
+    date: "Aug-Nov 2025",
+    source: {
+      title: "Ripple acquisitions coverage",
+      href: "https://ripple.com/insights/",
+    },
+  },
+];
+
 const CONFIRMED_LAWSUIT: Row[] = [
   {
     title: "Judge Torres summary judgment — XRP itself is not a security",
@@ -513,6 +622,42 @@ const EXAGGERATED: ExaggeratedRow[] = [
       href: "https://www.tokenpost.com/news/regulation/62689",
     },
   },
+  {
+    claim: "\"Bank of America is using XRP / adopted XRP Ledger\"",
+    reality:
+      "What's actually true: BoA was granted USPTO Patent 12,818,334 B1 on Dec 1, 2026 that cites XRP Ledger and Ripple's consensus algorithm in its claims. The patent covers mixed-reality identity verification using an NFT recorded on XRPL as a secondary credential. The XRP token is never named. There is no BoA press release, no product launch, no deployment, and no partnership with Ripple. This is defensive IP, not adoption. 'BoA using XRPL' is overstated; 'BoA using XRP' is false.",
+    source: {
+      title: "BoA XRPL patent (US 12,818,334 B1) — primary coverage",
+      href: "https://finance.yahoo.com/markets/crypto/articles/wall-street-giant-just-wrote-050000216.html",
+    },
+  },
+  {
+    claim: "\"BNY Mellon is using XRP\"",
+    reality:
+      "Compressed to the point of being misleading. What's actually true: BNY custodies XRP on behalf of institutional clients who ask (added Oct 2026) and is the primary reserve custodian for RLUSD (July 2025). BNY holds NO XRP of its own and does not use XRP for its own payments or operational settlement. Custody ≠ operational use. The honest framing: 'BNY now offers institutional XRP custody and is RLUSD's reserve custodian.'",
+    source: {
+      title: "BNY Digital Asset Custody platform",
+      href: "https://www.bny.com/corporate/global/en/about-us/newsroom/press-release/ripple-expands-strategic-digital-assets-collaboration-with-bny-across-custody-and-tokenized-trade-finance.html",
+    },
+  },
+  {
+    claim: "\"Robinhood is using XRP\"",
+    reality:
+      "Misleading. The October 2026 Robinhood × Ripple deal is about (a) Robinhood adopting Ripple Treasury for its OWN corporate cash operations, (b) RLUSD going live on Robinhood Chain + Bitstamp, and (c) Ripple Prime for lending/trading/derivatives. None of this creates XRP token demand. Honest framing: 'Robinhood is using Ripple's enterprise stack — not the XRP token.'",
+    source: {
+      title: "Ripple–Robinhood expanded partnership",
+      href: "https://cointelegraph.com/news/ripple-robinhood-expand-partnership-rlusd-retail-institutional-markets",
+    },
+  },
+  {
+    claim: "\"DTCC named Ripple as a tokenization partner\"",
+    reality:
+      "Overstated. What's true: Ripple Prime (acquired Hidden Road) joined DTCC's 50+ firm tokenization working group in May 2026. What's NOT true: DTCC has not confirmed XRP as a settlement asset, and DTCC's tokenization service is NOT being built on XRPL. Ripple's role is as a working-group participant, not infrastructure provider. Headlines like 'Ripple joins DTCC's $114T push' overstate this.",
+    source: {
+      title: "Ripple Prime joins DTCC tokenization group",
+      href: "https://dailycoin.com/ripple-joins-dtccs-114-trillion-50-firm-tokenization-push/",
+    },
+  },
 ];
 
 type MythRow = {
@@ -661,6 +806,26 @@ const MYTHS: MythRow[] = [
     source: {
       title: "CLARITY Act status — TokenPost Nov 2026",
       href: "https://www.tokenpost.com/news/regulation/62689",
+    },
+  },
+  {
+    myth: "\"NYSE partnered with Ripple to put the stock market on blockchain\"",
+    fact: "FALSE — three separate deals being conflated as one.",
+    evidence:
+      "No nyse.com or ir.theice.com press release names Ripple as an NYSE tokenization partner. The three deals being compressed into 'NYSE × Ripple': (1) NYSE's actual tokenization partner is Securitize — MOU signed March 24, 2026. Securitize separately uses RLUSD on XRPL, but that's Securitize-Ripple, not NYSE-Ripple. (2) DXC Technology (NYSE-listed: ticker DXC) partnered with Ripple on Jan 21, 2026 to integrate XRPL into its Hogan core banking platform — real, significant, but DXC-Ripple, not NYSE-Ripple. (3) BNY (NYSE-listed: ticker BK) expanded XRP/RLUSD custody with Ripple on Oct 27, 2026. NYSE's Digital Trading Platform (ICE, Jan 2026) names BNY + Citi as participants, says it supports 'multiple chains' without naming any, and does not mention Ripple or XRPL.",
+    source: {
+      title: "NYSE & Securitize MOU — ir.theice.com (March 24, 2026)",
+      href: "https://ir.theice.com/press/news-details/2026/New-York-Stock-Exchange-and-Securitize-Agree-to-Memorandum-of-Understanding-to-Support-Tokenized-Securities/default.aspx",
+    },
+  },
+  {
+    myth: "\"BNY Mellon is using XRP for interbank settlement in production\"",
+    fact: "FALSE per primary sources.",
+    evidence:
+      "No BNY or Ripple press release claims this. BNY's own 24/7 tokenized settlement initiative runs on tokenized bank deposits for collateral/margin — NOT tied to XRP. The only XRPL-based settlement activity surfaced in the Oct 2026 BNY-Ripple release is C2FO's Instant Pay financing, which settles on XRPL using RLUSD (Ripple's stablecoin), NOT XRP — and it's waitlist-only, US-only at launch. The Oct 2026 announcement names no funded XRP custody client and discloses no XRP balances or new XRP purchases by BNY. It is a product-listing announcement, not a deployment metric.",
+    source: {
+      title: "BNY XRP custody — what it actually covers (CryptoSlate)",
+      href: "https://cryptoslate.com/bny-offers-xrp-custody-but-only-1-rollout-type-exists/",
     },
   },
 ];
@@ -994,6 +1159,76 @@ export default function RippleReceiptsPage() {
         </p>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
           {CONFIRMED_POLICY.map((row) => (
+            <ConfirmedCard key={row.title} row={row} />
+          ))}
+        </div>
+      </section>
+
+      {/* Confirmed — Corporate custody + patents */}
+      <section className="max-w-5xl mx-auto px-4 md:px-6 pb-10">
+        <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 mb-1">
+          <span className="text-[10px] uppercase tracking-widest text-emerald-400 font-semibold">
+            Confirmed · Part 8
+          </span>
+          <h2 className="text-xl md:text-2xl font-semibold tracking-tight text-zinc-100">
+            Big-corp custody, partnerships + patents
+          </h2>
+        </div>
+        <p className="text-sm text-zinc-500 mb-4 max-w-2xl">
+          Enterprise traction clusters around RLUSD, custody, and tokenized
+          settlement on XRPL — not direct XRP-token demand. Each row below is
+          a verified corporate touchpoint. Watch the asset: when a row is
+          about RLUSD, that&apos;s a Ripple-the-company win; it is not
+          automatically XRP-token demand (see Exaggerated).
+        </p>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+          {CONFIRMED_CORPORATE.map((row) => (
+            <ConfirmedCard key={row.title} row={row} />
+          ))}
+        </div>
+      </section>
+
+      {/* Confirmed — ETFs + Futures */}
+      <section className="max-w-5xl mx-auto px-4 md:px-6 pb-10">
+        <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 mb-1">
+          <span className="text-[10px] uppercase tracking-widest text-emerald-400 font-semibold">
+            Confirmed · Part 9
+          </span>
+          <h2 className="text-xl md:text-2xl font-semibold tracking-tight text-zinc-100">
+            Regulated US market access — spot ETFs + futures
+          </h2>
+        </div>
+        <p className="text-sm text-zinc-500 mb-4 max-w-2xl">
+          Real regulated products. Six spot XRP ETFs on NYSE Arca + Nasdaq,
+          plus ICE Futures CDX. The institutional-access rails exist —
+          AUM is modest compared to BTC/ETH ETFs at the same age, but the
+          products are live.
+        </p>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+          {CONFIRMED_ETFS.map((row) => (
+            <ConfirmedCard key={row.title} row={row} />
+          ))}
+        </div>
+      </section>
+
+      {/* Confirmed — M&A */}
+      <section className="max-w-5xl mx-auto px-4 md:px-6 pb-10">
+        <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 mb-1">
+          <span className="text-[10px] uppercase tracking-widest text-emerald-400 font-semibold">
+            Confirmed · Part 10
+          </span>
+          <h2 className="text-xl md:text-2xl font-semibold tracking-tight text-zinc-100">
+            Ripple M&amp;A stack
+          </h2>
+        </div>
+        <p className="text-sm text-zinc-500 mb-4 max-w-2xl">
+          Ripple spent ~$1.7B+ on acquisitions in 2023-2025 to build out
+          prime brokerage, institutional custody, and stablecoin
+          infrastructure. 2026 is an integration year — M&amp;A paused
+          through mid-2026 per Garlinghouse at Feb 2026 Community Day.
+        </p>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+          {CONFIRMED_ACQUISITIONS.map((row) => (
             <ConfirmedCard key={row.title} row={row} />
           ))}
         </div>
